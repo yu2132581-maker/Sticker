@@ -2,7 +2,7 @@
 
 看外语视频练听力时，把毛玻璃条拖到字幕上。想核对原文时，隐藏遮挡条即可。视频和图片都在本地处理。
 
-下载测试版时请在仓库的 Releases 页面选择对应设备的文件。
+[Windows 下载](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)　·　[Android 下载](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk)　·　[在线使用](https://yu2132581-maker.github.io/Sticker/)　·　[全部下载](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3)
 
 ![Sticker 网页版实测：四种渐变方向与字幕遮挡前后](preview/gallery.png)
 
