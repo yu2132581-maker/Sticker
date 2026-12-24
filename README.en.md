@@ -4,6 +4,17 @@
 
 [简体中文](README.md) · **English**
 
+<p align="center">
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="preview/aurora-reveal-still.jpg">
+      <img src="preview/aurora-reveal.webp" width="100%" alt="Frosted glass clears from left to right, revealing a cat watching the northern lights. Open the interactive slider.">
+    </picture>
+  </a>
+  <br>
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en"><strong>Open the demo and drag to reveal the northern lights →</strong></a>
+</p>
+
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
 [iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=8) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)

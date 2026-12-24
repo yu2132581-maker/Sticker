@@ -4,6 +4,17 @@
 
 **简体中文** · [English](README.en.md)
 
+<p align="center">
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="preview/aurora-reveal-still.jpg">
+      <img src="preview/aurora-reveal.webp" width="100%" alt="毛玻璃从左向右逐渐变透明，露出一只仰望极光的小猫。点击打开滑块演示。">
+    </picture>
+  </a>
+  <br>
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh"><strong>点开演示，拖动滑块，让极光慢慢浮现 →</strong></a>
+</p>
+
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。
 
 [iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=8) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)

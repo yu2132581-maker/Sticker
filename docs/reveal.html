@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>毛玻璃渐变 · Sticker</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#a2ecd8;--dim:#abb9cc}
+body{
+  margin:0;color:#f6fbff;background:#0b1020 radial-gradient(ellipse at 50% 45%,#143a464d,transparent 72%) no-repeat;
+  font:16px/1.5 system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:max(20px,env(safe-area-inset-top)) max(clamp(20px,5vw,80px),env(safe-area-inset-right))
+    max(20px,env(safe-area-inset-bottom)) max(clamp(20px,5vw,80px),env(safe-area-inset-left))
+}
+header,main{width:100%;max-width:1200px;margin-inline:auto}
+header,.intro,.scale{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{gap:clamp(12px,2vw,26px)}
+h1,p{margin:0}
+h1{font-size:clamp(26px,3.6vw,44px);line-height:1.22;letter-spacing:-.025em}
+p{margin-top:9px;color:var(--dim);font-size:clamp(14px,1.4vw,17px)}
+a,button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0;
+  border:none;background:none;color:inherit;text-decoration:none;cursor:pointer;font:inherit;
+  font-weight:580;white-space:nowrap;-webkit-tap-highlight-color:transparent
+}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+button:hover,a:hover{color:var(--mint)}
+.brand{margin-right:auto;font-size:21px;font-weight:740;letter-spacing:-.02em;gap:10px}
+.brand img{border-radius:10px;width:36px;height:36px}
+#language,.open,#playback{font-size:14px}
+#language{color:var(--dim)}
+.open{padding:0 16px;border-radius:12px;color:#092925;background:var(--mint)}
+.open:hover{background:#ccfff1;color:#072b25}
+svg{display:block;flex:none}
+main{margin-block:auto;padding:clamp(38px,6vh,78px) 0}
+.intro{margin-bottom:24px}
+#playback{color:var(--mint);border:1px solid #a2ecd83d;border-radius:24px;padding:0 17px}
+#playback:hover{background:#a2ecd812}
+#playback[data-running="true"] .play,#playback[data-running="false"] .pause{display:none}
+.compare{
+  position:relative;aspect-ratio:30/11;isolation:isolate;--position:46%;--width:16%;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y
+}
+.scene{position:absolute;inset:0;overflow:hidden;border-radius:clamp(14px,2vw,24px);background:#14283a;box-shadow:0 22px 60px #02091752}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.scene::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #edfffd33}
+#frost{
+  --fade:linear-gradient(90deg,transparent calc(var(--position) - var(--width)),#0002 calc(var(--position) - var(--width)*.58),#000d calc(var(--position) + var(--width)*.58),#000 calc(var(--position) + var(--width)));
+  -webkit-mask-image:var(--fade);mask-image:var(--fade)
+}
+.divider{position:absolute;top:0;bottom:0;left:var(--position);width:1px;background:#ffffff78;pointer-events:none}
+.handle{
+  background:white;color:#113331;border-radius:50%;box-shadow:0 3px 18px #03102550;
+  position:absolute;top:50%;left:var(--position);transform:translate(-50%,-50%);pointer-events:none;
+  width:clamp(36px,4vw,46px);aspect-ratio:1;display:grid;place-items:center
+}
+#range{
+  position:absolute;inset:0;appearance:none;-webkit-appearance:none;width:100%;height:100%;margin:0;
+  opacity:0;cursor:ew-resize;touch-action:pan-y
+}
+#range::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:1px}
+#range::-moz-range-thumb{width:1px;height:1px;border:none}
+#range:focus-visible~.handle{outline:4px solid #307b70;box-shadow:0 0 0 7px #a2ecd8}
+.scale{margin-top:12px;color:#c4d0df;font-size:14px}
+.scale button{min-width:48px}
+#meter{font-variant-numeric:tabular-nums;color:var(--mint);font-size:15px}
+@media(max-width:640px){
+  .brand{font-size:18px;gap:7px}.brand img{width:30px;height:30px;border-radius:8px}
+  .open{padding:0 11px;min-height:40px}
+  #language,.open,#playback,.scale{font-size:13px}
+  .intro{display:grid;grid-template-columns:1fr auto;gap:9px 6px;margin-bottom:18px}
+  .intro div{display:contents}
+  .intro p{grid-area:2/1/3/3;margin:0}
+  #playback{padding:0 12px;min-height:40px;gap:6px}
+  .compare{aspect-ratio:2/1}
+  .scale{margin-top:9px}
+  main{padding:40px 0 14vh}
+}
+@media(max-height:520px) and (orientation:landscape){
+  body{padding-block:8px}main{padding:8px 0}.intro{margin-bottom:10px}
+  .intro div{display:flex;align-items:center;gap:16px}.intro p{margin:0}
+  h1{font-size:22px;white-space:nowrap}.compare{aspect-ratio:30/11}
+  .scale{margin-top:4px}
+}
+@media(max-width:359px){
+  body{padding-inline:18px}.open svg{display:none}
+  h1{font-size:22px}#playback{padding-inline:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand home" href="./?lang=zh"><img src="icon.png" alt="">Sticker</a>
+  <a id="language" lang="en" href="?lang=en">English</a>
+  <a class="open home" href="./?lang=zh"><span data-en="Open Sticker">打开 Sticker</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1 data-en="Frosted glass">毛玻璃渐变</h1>
+      <p id="help" data-en="Drag the slider to the right to reveal the scene.">向右拖动滑块，让毛玻璃渐渐变透明。</p>
+    </div>
+    <button type="button" id="playback" data-running="false">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause" d="M3 2h3.5v12H3z M9.5 2H13v12H9.5z"/><path class="play" d="M3 1.5 14 8 3 14.5z"/></svg>
+      <span id="playLabel">自动演示</span>
+    </button>
+  </div>
+  <div class="compare" id="compare">
+    <div class="scene">
+      <img id="clear" src="reveal/clear.jpg" width="1200" height="440" draggable="false" alt="极光下的山湖">
+      <img id="frost" src="reveal/frosted.jpg" width="1200" height="440" draggable="false" alt="">
+    </div>
+    <input id="range" type="range" min="0" max="100" step="0.1" value="46" aria-label="清晰范围" aria-describedby="help">
+    <div class="divider"></div>
+    <div class="handle">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg>
+    </div>
+  </div>
+  <div class="scale">
+    <button type="button" id="start" data-en="Frosted">全模糊</button>
+    <span id="meter" aria-hidden="true">46%</span>
+    <button type="button" id="end" data-en="Clear">全透明</button>
+  </div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const en=new URLSearchParams(location.search).get('lang')==='en';
+if(en){
+  document.documentElement.lang='en';
+  document.title='Frosted glass · Sticker';
+  for(const el of document.querySelectorAll('[data-en]'))el.textContent=el.dataset.en;
+  for(const link of document.querySelectorAll('.home'))link.href='./?lang=en';
+  Object.assign($('language'),{lang:'zh-CN',href:'?lang=zh',textContent:'中文'});
+  $('clear').alt='A mountain lake under the northern lights';
+  $('range').setAttribute('aria-label','Clear area');
+}
+const compare=$('compare'),slider=$('range'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let running=false,frame,direction=1,last=0,hold=0,progress=0;
+function paint(value){
+  slider.value=String(value);
+  const x=slider.valueAsNumber;
+  compare.style.setProperty('--position',x+'%');
+  // Taper the feather near the edges, so both endpoints show an unmixed image.
+  compare.style.setProperty('--width',Math.min(16,x,100-x)+'%');
+  $('meter').textContent=Math.round(x)+'%';
+}
+function step(now){
+  const dt=last?Math.min(60,now-last):0;
+  last=now;
+  if(hold>0)hold-=dt;
+  else{
+    progress=Math.max(0,Math.min(1,progress+direction*dt/4000));
+    paint(50*(1-Math.cos(progress*Math.PI)));
+    if((progress===0&&direction<0)||(progress===1&&direction>0)){direction=-direction;hold=850}
+  }
+  frame=requestAnimationFrame(step);
+}
+function play(on){
+  running=on;
+  cancelAnimationFrame(frame);
+  $('playback').dataset.running=String(on);
+  $('playLabel').textContent=on?(en?'Pause':'暂停演示'):(en?'Play':'自动演示');
+  if(on){
+    progress=Math.acos(1-slider.valueAsNumber/50)/Math.PI;
+    if(slider.valueAsNumber===100)direction=-1;
+    if(slider.valueAsNumber===0)direction=1;
+    last=hold=0;
+    frame=requestAnimationFrame(step);
+  }
+}
+function manual(value){play(false);paint(value)}
+$('start').onclick=()=>manual(0);
+$('end').onclick=()=>manual(100);
+$('playback').onclick=()=>play(!running);
+slider.addEventListener('pointerdown',()=>play(false));
+slider.addEventListener('focus',()=>play(false));
+slider.oninput=()=>manual(slider.valueAsNumber);
+slider.onkeydown=event=>{
+  const delta={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[event.key];
+  if(!delta)return;
+  event.preventDefault();
+  manual(slider.valueAsNumber+delta*(event.shiftKey?10:1));
+};
+motion.addEventListener('change',e=>{if(e.matches)play(false)});
+paint(46);
+play(!motion.matches);
+</script>
+</body>
+</html>
