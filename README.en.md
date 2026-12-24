@@ -21,7 +21,7 @@ Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritt
 
 [Make a sticker in your browser](https://yu2132581-maker.github.io/Sticker/?lang=en)
 
-[Help wanted · Keeping a sticker over iPhone video apps](#ios-help)
+**[Help wanted · How can we make stickers float over other apps on iOS?](#ios-help)**
 
 ## Who’s keeping an eye on you?
 
@@ -106,9 +106,9 @@ This makes covering subtitles reliably difficult.
 - **Playback conflicts.** Starting or expanding another video can interrupt Picture in Picture, making the sticker disappear.
 - **Appearance.** We can change the picture inside the window. We cannot make the window transparent or blur the other app behind it.
 
-> **Help wanted from iOS developers and testers**
+> **Help wanted from iOS developers and testers · Floating stickers across apps**
 >
-> Have you found a public API that keeps a sticker in place over another app while its video continues playing? Even a partial solution for sizing, controls or playback interruptions would help. Please [share an idea or device test in Issues](https://github.com/yu2132581-maker/Sticker/issues/new?title=%5BiOS%5D%20Overlay%20ideas%20and%20device%20tests) or send a pull request. For tests, include your device, OS version, player, orientation and what happened when you entered full screen.
+> Is there a public iOS API that lets users position and resize a floating sticker over another app while a video keeps playing? Even a partial solution for sizing, controls or playback interruptions would help. Please [share an idea or device test in Issues](https://github.com/yu2132581-maker/Sticker/issues/new?title=%5BiOS%5D%20Floating%20stickers%20across%20apps) or send a pull request. For tests, include your device, OS version, player, orientation and what happened when you entered full screen.
 
 ### Slide Over on iPad
 
