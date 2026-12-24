@@ -61,41 +61,52 @@ body.full .controls{position:absolute;bottom:env(safe-area-inset-bottom);left:en
 body.full.quiet .controls{display:none}
 @media(min-width:850px){main{padding:38px 30px}article{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:24px}header{margin-bottom:28px}section{padding:20px}}
 @media(max-width:430px){.controls{gap:4px;padding:6px}.controls button{padding:0 6px}.line{min-height:40px}section{padding:14px}header{margin-bottom:14px}}
+#language{margin-left:auto;font-weight:600}
+header .upload{margin-left:0}
+:lang(en) .line{grid-template-columns:80px minmax(65px,1fr) 45px}
+:lang(en) #flow{padding:7px 5px}
+:lang(en) footer button{padding:0 6px}
+@media(max-width:380px){
+ header{gap:6px}header img{width:28px;height:28px}h1{font-size:17px}header .upload{padding:0 8px;font-size:13px}
+ :lang(en) #demos{gap:3px}:lang(en) #demos button{font-size:12px}
+ :lang(en) .controls button{padding:0 3px;font-size:12px}
+ :lang(en) .line{grid-template-columns:74px minmax(50px,1fr) 42px;gap:6px}
+}
 </style></head>
 <body>
 <main>
-<header><img src="icon.png" alt=""><h1>Sticker</h1><button class="upload" id="choose">＋ 打开视频</button><input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm"></header>
+<header><img src="icon.png" alt=""><h1>Sticker</h1><button id="language" class="link" lang="en">English</button><button class="upload" id="choose" data-en="＋ Open video">＋ 打开视频</button><input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm"></header>
 <article>
 <div>
 <div id="player">
 <div id="stage">
 <div id="sky"></div>
 <video id="video" playsinline webkit-playsinline disablepictureinpicture preload="metadata" hidden></video>
-<div id="glass" aria-label="可拖动的字幕遮挡条"></div>
+<div id="glass" aria-label="可拖动的字幕遮挡条" data-aria-en="Draggable sticker"></div>
 </div>
 <div class="controls">
-<button id="play" hidden>播放</button><input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度" hidden>
+<button id="play" hidden>播放</button><input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度" data-aria-en="Seek" hidden>
 <span id="time" hidden>0:00</span>
 <button id="hide">隐藏遮挡</button><button id="wide">放大画面</button>
 </div>
 </div>
-<div id="demos" aria-label="预览场景"></div>
+<div id="demos" aria-label="预览场景" data-aria-en="Sample scenes"></div>
 <p id="info" role="status">拖动毛玻璃条调整位置。打开本地视频即可使用。</p>
 </div>
 <section>
-<div class="row"><h2>遮挡样式</h2><button class="link" id="reset">恢复默认</button></div>
-<div class="tabs"><button data-kind="glass">毛玻璃</button><button data-kind="solid">纯色</button><button data-kind="image">图片</button></div>
-<div class="row" id="imageBox" hidden><button id="selectImg">选择图片</button><input type="file" id="pic" accept="image/*"><span class="muted">仅本次使用</span></div>
-<div class="row" id="directionRow"><label for="flow">渐变方向</label><select id="flow"><option>均匀模糊</option><option>左透明 → 右模糊</option><option>左模糊 ← 右透明</option><option>上透明 ↓ 下模糊</option><option>上模糊 ↑ 下透明</option></select></div>
+<div class="row"><h2 data-en="Sticker style">遮挡样式</h2><button class="link" id="reset" data-en="Reset">恢复默认</button></div>
+<div class="tabs"><button data-kind="glass" data-en="Glass">毛玻璃</button><button data-kind="solid" data-en="Solid">纯色</button><button data-kind="image" data-en="Image">图片</button></div>
+<div class="row" id="imageBox" hidden><button id="selectImg" data-en="Choose image">选择图片</button><input type="file" id="pic" accept="image/*"><span class="muted" data-en="This session only">仅本次使用</span></div>
+<div class="row" id="directionRow"><label for="flow" data-en="Blur direction">渐变方向</label><select id="flow"><option data-en="Uniform blur">均匀模糊</option><option data-en="Blur to the right">左透明 → 右模糊</option><option data-en="Blur to the left">左模糊 ← 右透明</option><option data-en="Blur downward">上透明 ↓ 下模糊</option><option data-en="Blur upward">上模糊 ↑ 下透明</option></select></div>
 <div id="sliders"></div>
-<div class="row"><span id="tone">玻璃色调</span><input type="color" id="tint" aria-label="自定义底色"></div>
-<div id="palette" aria-label="预设颜色"></div><footer class="row"><button id="center">底部居中</button><button id="show">隐藏遮挡</button></footer>
+<div class="row"><span id="tone">玻璃色调</span><input type="color" id="tint" aria-label="自定义底色" data-aria-en="Custom color"></div>
+<div id="palette" aria-label="预设颜色" data-aria-en="Preset colors"></div><footer class="row"><button id="center" data-en="Bottom center">底部居中</button><button id="show">隐藏遮挡</button></footer>
 </section>
 </article>
-<details><summary>添加到主屏幕与使用说明</summary>
-<p>在 Safari 中打开已发布的网页，点分享，选择“添加到主屏幕”。安卓浏览器也可从菜单安装或添加快捷方式。</p>
-<p>选择手机或平板上的视频。放大画面后轻点视频可收起或显示控制栏。遮挡只在本页生效，切换到其他应用、系统全屏或画中画时不会跟随。</p>
-<p>视频和图片只在本机读取。会记住遮挡条的位置和外观，重新打开时需要再次选择媒体文件。</p>
+<details><summary data-en="How to use Sticker and install it">添加到主屏幕与使用说明</summary>
+<p data-en="In Safari, tap Share and choose Add to Home Screen. On Android, open the browser menu to install Sticker or add a shortcut.">在 Safari 中打开已发布的网页，点分享，选择“添加到主屏幕”。安卓浏览器也可从菜单安装或添加快捷方式。</p>
+<p data-en="Choose a video from your device. Tap Expand, then tap the video to hide or show the controls. Stickers stay inside this player and cannot cover other apps, system full-screen video, or picture-in-picture.">选择手机或平板上的视频。放大画面后轻点视频可收起或显示控制栏。遮挡只在本页生效，切换到其他应用、系统全屏或画中画时不会跟随。</p>
+<p data-en="Videos and pictures stay on your device. The player remembers the position and style of your sticker. Choose your media again when you reopen the page.">视频和图片只在本机读取。会记住遮挡条的位置和外观，重新打开时需要再次选择媒体文件。</p>
 </details>
 </main>
 <script src="app.js"></script>

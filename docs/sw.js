@@ -1,4 +1,4 @@
-const prefix='subtitle-mask-'+self.registration.scope+'-',key=prefix+'v3-sticker';
+const prefix='subtitle-mask-'+self.registration.scope+'-',key=prefix+'v4-sticker-i18n';
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./app.js','./app.webmanifest','./icon.png','./icon512.png','./icon192.png','./apple-touch-icon.png','./scenes/beam.jpg','./scenes/sunset.jpg','./scenes/aurora.jpg','./scenes/city.jpg','./scenes/subtitles.jpg'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith(prefix)&&n!==key).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

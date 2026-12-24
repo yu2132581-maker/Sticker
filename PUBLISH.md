@@ -1,5 +1,7 @@
 # Sticker 构建与发布
 
+**简体中文** · [English](PUBLISH.en.md)
+
 请保留仓库目录结构。Windows 和 Android 构建都会读取 `docs/scenes` 下的五张预览图。
 
 ## 构建
