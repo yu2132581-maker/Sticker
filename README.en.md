@@ -17,7 +17,7 @@
 
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
-[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=8) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=8) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows installer](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker-Setup.exe)
 
 [Make a sticker in your browser](https://yu2132581-maker.github.io/Sticker/?lang=en)
 
@@ -180,9 +180,13 @@ Some apps block overlays. Sticker does not require screen recording, internet, o
 
 ### Windows
 
-[Download Sticker.exe](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[Download the Windows installer](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker-Setup.exe) · [Portable version](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker.exe)
 
-Quit any older version and run the file. The sticker floats above other windows. Drag to move it or right-click to change its style. Double-click the tray icon to reopen settings.
+If an older version is running, right-click the Sticker icon in the system tray and choose **Exit** (退出). Run `Sticker-Setup.exe` to install Sticker and **create shortcuts on your desktop and in the Start menu**. The portable version runs without creating shortcuts.
+
+The sticker floats above other windows. Drag to move it or right-click to change its style. Double-click the tray icon to reopen settings.
+
+`Esc` no longer closes the sticker. To quit Sticker, choose **Exit** (退出) in settings or right-click the tray icon and choose **Exit**.
 
 <details>
 <summary>Keyboard shortcuts and Windows previews</summary>
@@ -190,7 +194,6 @@ Quit any older version and run the file. The sticker floats above other windows.
 - `Ctrl + Alt + B` shows or hides the sticker.
 - `Ctrl + Alt + S` opens settings.
 - `Ctrl + Alt + Arrow keys` adjusts the width and height.
-- `Esc` quits Sticker.
 
 **First Light** · Silver gray, blurring to the right
 
@@ -217,7 +220,7 @@ If Windows cannot do this, Sticker uses an opaque fill. Protected video may appe
 
 ## Versions and testing
 
-Windows testing covered rounded corners, gradients, visibility, image switching, and saved settings. The executable is unsigned.
+Windows Beta 4 tests covered Esc, visibility, resizing, shortcuts, and uninstalling in an isolated environment. Earlier tests covered rounded corners, gradients, image switching, and saved settings. The installer and portable executable are both unsigned.
 
 The Android Beta 5 APK passed signature verification with the same signing certificate as Beta 4. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
 

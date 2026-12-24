@@ -20,9 +20,9 @@ using System.Globalization;
 [assembly: AssemblyTitle("Sticker")]
 [assembly: AssemblyDescription("Sticker")]
 [assembly: AssemblyProduct("Sticker")]
-[assembly: AssemblyVersion("1.0.0.3")]
-[assembly: AssemblyFileVersion("1.0.0.3")]
-[assembly: AssemblyInformationalVersion("1.0.0-beta.3")]
+[assembly: AssemblyVersion("1.0.0.4")]
+[assembly: AssemblyFileVersion("1.0.0.4")]
+[assembly: AssemblyInformationalVersion("1.0.0-beta.4")]
 class Sticker {
     [DllImport("user32.dll",SetLastError=true)] static extern bool RegisterHotKey(IntPtr h,int id,uint mod,uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h,int id);
@@ -43,7 +43,7 @@ class Sticker {
     int width=500,height=70,alpha=100,radius=0,mode=0,position=50;
     double x=double.NaN,y=double.NaN,scale=1,origX,origY;
     XY origin;
-    bool syncing,exiting,modal,failedImage,showing=true,escRegistered;
+    bool syncing,exiting,modal,failedImage,showing=true;
     MediaColor color=Colors.Black;
     BitmapSource photo;
     string file="",hotkeyNote="";
@@ -161,22 +161,16 @@ class Sticker {
             MessageBox.Show(panel,"这张图片无法打开。请选择有效的 JPG、PNG、BMP 或 GIF 图片。","选择图片",MessageBoxButton.OK,MessageBoxImage.Information);
         }
     }
-    void SetModal(bool value) {
-        modal=value;
-        if(!escRegistered) return;
-        if(value) UnregisterHotKey(handle,7);
-        else escRegistered=RegisterHotKey(handle,7,0x4000u,0x1B);
-    }
     void Choose() {
         if(modal) return;
-        SetModal(true);
+        modal=true;
         try {
             var dlg=new Microsoft.Win32.OpenFileDialog {Title="选择遮挡背景",Filter="图片文件|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff|所有文件|*.*"};
             if(dlg.ShowDialog(panel)==true) SetFile(dlg.FileName);
-        } finally {SetModal(false);}
+        } finally {modal=false;}
     }
     void PickColor() {
-        SetModal(true);
+        modal=true;
         try {
             var c=material==Frost?glassColor:color;
             using(var d=new Forms.ColorDialog {FullOpen=true,Color=System.Drawing.Color.FromArgb(c.R,c.G,c.B)}) {
@@ -186,7 +180,7 @@ class Sticker {
                     Render();
                 }
             }
-        } finally {SetModal(false);}
+        } finally {modal=false;}
     }
     class Owner:Forms.IWin32Window {
         public IntPtr Handle {get;private set;}
@@ -310,7 +304,7 @@ class Sticker {
     void Exit() {
         if(exiting||modal) return;
         exiting=true;Commit();Save();StopFrames();
-        for(int i=1;i<=7;i++) UnregisterHotKey(handle,i);
+        for(int i=1;i<=hotkeys.Length;i++) UnregisterHotKey(handle,i);
         tray.Visible=false;tray.Dispose();
         Application.Current.Shutdown();
     }
@@ -577,22 +571,21 @@ class Sticker {
             case 4:Resize(width,height+20);break;
             case 5:Resize(width,height-20);break;
             case 6:OpenPanel();break;
-            case 7:bar.Dispatcher.BeginInvoke(new Action(Exit));break;
         }
     }
+    // Only register Ctrl+Alt commands. Plain Escape belongs to the active application.
+    static readonly uint[] hotkeys={0x42,0x25,0x27,0x26,0x28,0x53};
     void Keys() {
-        uint[] keys={0x42,0x25,0x27,0x26,0x28,0x53,0x1B};
-        string[] names={"Ctrl+Alt+B","Ctrl+Alt+←","Ctrl+Alt+→","Ctrl+Alt+↑","Ctrl+Alt+↓","Ctrl+Alt+S","Esc"};
+        string[] names={"Ctrl+Alt+B","Ctrl+Alt+←","Ctrl+Alt+→","Ctrl+Alt+↑","Ctrl+Alt+↓","Ctrl+Alt+S"};
         var failed=new System.Collections.Generic.List<string>();
-        bool[] local=new bool[7];
+        bool[] local=new bool[hotkeys.Length];
         bool denied=false;
-        for(int i=0;i<7;i++) {
-            bool ok=RegisterHotKey(handle,i+1,i==6?0x4000u:((i==0||i==5)?0x4003u:3u),keys[i]);
+        for(int i=0;i<hotkeys.Length;i++) {
+            bool ok=RegisterHotKey(handle,i+1,(i==0||i==5)?0x4003u:3u,hotkeys[i]);
             if(!ok) {
                 if(Marshal.GetLastWin32Error()==5) denied=true;
                 failed.Add(names[i]);local[i]=true;
             }
-            if(i==6) escRegistered=ok;
         }
         if(failed.Count==0) return;
         hotkeyNote=(denied?"系统限制了全局快捷键，请在设置窗口内使用。":"以下快捷键未能注册。若旧脚本仍在运行，请先退出它再重启本工具。")
@@ -600,9 +593,9 @@ class Sticker {
         panel.PreviewKeyDown+=(sender,e)=>{
             if(modal) return;
             int key=KeyInterop.VirtualKeyFromKey(e.Key==Key.System?e.SystemKey:e.Key);
-            for(int i=0;i<keys.Length;i++) {
-                if(!local[i]||keys[i]!=key) continue;
-                if(Keyboard.Modifiers!=(i==6?ModifierKeys.None:ModifierKeys.Control|ModifierKeys.Alt)) continue;
+            for(int i=0;i<hotkeys.Length;i++) {
+                if(!local[i]||hotkeys[i]!=key) continue;
+                if(Keyboard.Modifiers!=(ModifierKeys.Control|ModifierKeys.Alt)) continue;
                 e.Handled=true;
                 if(!e.IsRepeat||(i>=1&&i<=4)) Command(i+1);
                 break;
@@ -676,7 +669,7 @@ class Sticker {
         menu.Items.Add("显示 / 隐藏    Ctrl+Alt+B",null,(s,e)=>Toggle());
         menu.Items.Add("底部居中",null,(s,e)=>{CenterBar();showing=true; Render();});
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("退出    Esc",null,(s,e)=>Exit());
+        menu.Items.Add("退出",null,(s,e)=>Exit());
         tray.ContextMenuStrip=menu;
         tray.DoubleClick+=(s,e)=>OpenPanel();
         tray.Visible=true;

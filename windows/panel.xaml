@@ -145,7 +145,7 @@
   </DockPanel>
   <TextBlock Name="Warning" FontSize="12" TextWrapping="Wrap" Foreground="#B45309" Margin="0,6,0,0" Visibility="Collapsed"/>
   <Border Margin="0,13,0,14" Padding="0,12,0,0" BorderThickness="0,1,0,0" BorderBrush="#E7E8EF">
-   <TextBlock Foreground="#656B83" FontSize="12" LineHeight="21" TextWrapping="Wrap">左键拖动遮挡条，右键打开设置。Esc 退出程序。<LineBreak/>Ctrl + Alt + B 显隐　 ·　Ctrl + Alt + 方向键调大小</TextBlock>
+   <TextBlock Foreground="#656B83" FontSize="12" LineHeight="21" TextWrapping="Wrap">左键拖动贴纸，右键打开设置。按 Esc 不会退出。<LineBreak/>Ctrl + Alt + B 显隐　 ·　Ctrl + Alt + 方向键调大小</TextBlock>
   </Border>
   <DockPanel>
    <Button Name="Quit" Content="退出" Foreground="#6B7084" Padding="10,0" Margin="0,0,6,0" Background="#F5F6FA"/>

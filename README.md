@@ -17,7 +17,7 @@
 
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。
 
-[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=8) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=8) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker-Setup.exe)
 
 [直接在浏览器生成贴纸](https://yu2132581-maker.github.io/Sticker/?lang=zh)
 
@@ -186,9 +186,13 @@
 
 ### Windows
 
-[下载 Sticker.exe](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[下载 Windows 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker-Setup.exe) · [免安装版](https://github.com/yu2132581-maker/Sticker/releases/download/windows-v1.0.0-beta.4/Sticker.exe)
 
-退出旧版后双击运行。贴纸可以跨窗口置顶。左键拖动贴纸，右键调整样式。关掉设置窗口后，双击托盘图标就能重新打开。
+如果旧版正在运行，先右键单击系统托盘里的 Sticker 图标，选择「退出」。双击 `Sticker-Setup.exe` 完成安装，**桌面和开始菜单都会出现 Sticker 快捷方式**。免安装版直接运行，不会创建快捷方式。
+
+贴纸可以跨窗口置顶。左键拖动贴纸，右键调整样式。双击托盘图标可重新打开设置。
+
+按 `Esc` 不会再关闭贴纸。要退出 Sticker，请在设置窗口或托盘右键菜单中选择「退出」。
 
 <details>
 <summary>快捷键和 Windows 效果图</summary>
@@ -196,7 +200,6 @@
 - `Ctrl + Alt + B`　显示或隐藏贴纸
 - `Ctrl + Alt + S`　打开设置
 - `Ctrl + Alt + 方向键`　调整宽高
-- `Esc`　退出程序
 
 **初光** · 银灰玻璃，向右逐渐模糊
 
@@ -223,7 +226,7 @@ Sticker 只在本机内存中处理贴纸下方的屏幕像素，不保存或上
 
 ## 版本与测试
 
-Windows 已测试圆角、渐变、显隐、图片切换和设置保存。程序未做代码签名。
+Windows Beta 4 已在隔离环境中测试 Esc、显隐、尺寸调整、快捷方式和卸载。此前还测试了圆角、渐变、图片切换和设置保存。安装包和免安装版均未做代码签名。
 
 安卓 Beta 5 的 APK 已通过签名校验，签名与 Beta 4 一致。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
 
