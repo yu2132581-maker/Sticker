@@ -9,9 +9,9 @@
 ## 今天谁来盯着你学习？
 
 <p align="center">
-  <a href="preview/study-buddy.jpg"><img src="preview/study-buddy.jpg" width="35%" alt="圆眼睛的黄色小伙伴"></a>
-  <a href="preview/happy-eyes.jpg"><img src="preview/happy-eyes.jpg" width="30%" alt="粉发角色眯起眼睛笑"></a>
-  <a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" width="32%" alt="粉发角色睁大蓝眼睛看着你"></a>
+  <a href="preview/yellow-eyes.jpg"><img src="preview/yellow-eyes.jpg" width="31%" alt="探出头的黄色小伙伴，睁着一双绿色大眼睛"></a>
+  <a href="preview/gray-blue-eyes.jpg"><img src="preview/gray-blue-eyes.jpg" width="38%" alt="黑发下的一双灰蓝色眼睛"></a>
+  <a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" width="28%" alt="粉发角色睁大蓝眼睛看着你"></a>
 </p>
 
 大学期末复习，给自己找个搭子吧。挑一双喜欢的眼睛，贴在屏幕角落盯着自己学习。刚想摸鱼，一抬头就和它对上了眼。

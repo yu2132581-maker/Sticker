@@ -9,9 +9,9 @@ Give your computer a pair of eyes. Perch a cat on your taskbar. Stick a handwrit
 ## Who’s keeping an eye on you today?
 
 <p align="center">
-  <a href="preview/study-buddy.jpg"><img src="preview/study-buddy.jpg" width="35%" alt="A yellow study buddy with wide green eyes"></a>
-  <a href="preview/happy-eyes.jpg"><img src="preview/happy-eyes.jpg" width="30%" alt="A pink-haired character smiling with eyes closed"></a>
-  <a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" width="32%" alt="A pink-haired character looking at you with wide blue eyes"></a>
+  <a href="preview/yellow-eyes.jpg"><img src="preview/yellow-eyes.jpg" width="31%" alt="A yellow character peeking up with wide green eyes"></a>
+  <a href="preview/gray-blue-eyes.jpg"><img src="preview/gray-blue-eyes.jpg" width="38%" alt="A close-up of gray-blue eyes beneath dark hair"></a>
+  <a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" width="28%" alt="A pink-haired character looking at you with wide blue eyes"></a>
 </p>
 
 Studying for finals? Turn a favorite picture into a pair of eyes and park them in the corner of your screen. Every time you look up from your notes, someone’s looking right back.
