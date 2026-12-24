@@ -5,14 +5,14 @@
 **简体中文** · [English](README.en.md)
 
 <p align="center">
-  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh">
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh&amp;v=2">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="preview/aurora-reveal-still.jpg">
-      <img src="preview/aurora-reveal.webp" width="100%" alt="毛玻璃从左向右逐渐变透明，露出一只仰望极光的小猫。点击打开滑块演示。">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/reveal/clear.jpg">
+      <img src="preview/aurora-blur.webp" width="100%" alt="整幅画面从模糊变清晰，小猫和极光一起浮现，再慢慢隐入雾中。点击打开演示。">
     </picture>
   </a>
   <br>
-  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh"><strong>点开演示，拖动滑块，让极光慢慢浮现 →</strong></a>
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=zh&amp;v=2"><strong>点开演示，拖动滑块调节雾化强度 →</strong></a>
 </p>
 
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。

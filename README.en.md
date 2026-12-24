@@ -5,14 +5,14 @@
 [简体中文](README.md) · **English**
 
 <p align="center">
-  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en">
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en&amp;v=2">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="preview/aurora-reveal-still.jpg">
-      <img src="preview/aurora-reveal.webp" width="100%" alt="Frosted glass clears from left to right, revealing a cat watching the northern lights. Open the interactive slider.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/reveal/clear.jpg">
+      <img src="preview/aurora-blur.webp" width="100%" alt="A cat and the northern lights come into focus together, then blur again. Open the interactive demo.">
     </picture>
   </a>
   <br>
-  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en"><strong>Open the demo and drag to reveal the northern lights →</strong></a>
+  <a href="https://yu2132581-maker.github.io/Sticker/reveal.html?lang=en&amp;v=2"><strong>Open the demo and adjust the blur →</strong></a>
 </p>
 
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
