@@ -1,0 +1,14 @@
+**/build/
+**/private/
+*.p12
+*.pass
+*.jks
+*.keystore
+*.apk
+*.exe
+*.idsig
+*.user
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
