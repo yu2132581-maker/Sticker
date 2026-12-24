@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id),bar=$('glass'),v=$('video'),stage=$('stage');
 const query=new URLSearchParams(location.search);
 const requested=query.get('lang');
+const android=query.get('platform')==='android'||(!query.has('platform')&&/Android/i.test(navigator.userAgent));
 const apple=query.get('platform')==='apple'||/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('install').hidden=!apple||!!navigator.standalone||location.protocol==='file:';
 $('androidApp').parentElement.hidden=apple||location.protocol==='file:';
@@ -176,8 +177,17 @@ function fitVideo(){
 }
 v.onloadedmetadata=fitVideo;
 window.addEventListener('resize',fitVideo);
-new ResizeObserver(fitVideo).observe($('player'));
-new ResizeObserver(fitVideo).observe(document.querySelector('.controls'));
+let fitFrame=0;
+function queueFit(){
+ if(fitFrame)return;
+ fitFrame=requestAnimationFrame(()=>{
+   fitFrame=0;
+   if($('player').clientWidth)fitVideo();
+ });
+}
+const sizeWatcher=new ResizeObserver(queueFit);
+sizeWatcher.observe($('player'));
+sizeWatcher.observe(document.querySelector('.controls'));
 function large(on){
  document.body.classList.toggle('full',on);document.body.classList.remove('quiet');
  if(on)hidden=false;
@@ -186,15 +196,30 @@ function large(on){
  (on?$('wide'):$('generate')).focus({preventScroll:true});
 }
 const generate=$('generate'),pip=$('floatVideo');
-let across=navigator.onLine!==false,helpMessage='',timer;
+let across=navigator.onLine!==false,apps=across&&(apple||android||query.get('mode')==='apps'),helpMessage='',timer;
+document.body.classList.toggle('android',android);
+$('androidCopy').hidden=!android;
+$('appleCopy').hidden=android;
 const status=()=>generate.dataset.extension;
 const pipActive=()=>document.pictureInPictureElement===pip||pip.webkitPresentationMode==='picture-in-picture';
 function describeMode(){
  const installed=status()==='ready'||status()==='on';
- $('across').setAttribute('aria-pressed',String(across));
+ document.body.classList.toggle('appMode',apps);
+ if(!apps)queueFit();
+ $('appCard').hidden=!apps;
+ $('apps').setAttribute('aria-pressed',String(apps));
+ generate.textContent=apps&&android?t('下载 APK','Get APK'):t('生成','Generate');
+ $('across').setAttribute('aria-pressed',String(!apps&&across));
  $('inside').setAttribute('aria-pressed',String(!across));
- $('webHelp').hidden=!across;
+ $('webHelp').hidden=!across||apps;
  $('stopWeb').hidden=!(status()==='on'||pipActive());
+ if(apps){
+   $('scopeTip').textContent=helpMessage||(android
+     ?t('安装一次，之后从快捷设置开关悬浮条。','Install once, then toggle Sticker from Quick Settings.')
+     :pipActive()?t('画中画已打开，现在可以切换 App。','Picture in Picture is active. Switch apps now.')
+     :t('无需下载或扩展。点「生成」试用系统画中画。','No download or extension needed. Tap Generate to try Picture in Picture.'));
+   return;
+ }
  $('scopeTip').textContent=helpMessage||(!across
   ?t('在本页生成贴纸。照片和视频可选。','Use a sticker here. Photos and videos are optional.')
   :installed?status()==='on'
@@ -204,9 +229,13 @@ function describeMode(){
   :t('点「生成」试用画中画黑条，位置由系统控制。要自由拖到字幕上，请按下方说明安装脚本。','Generate a black Picture in Picture bar. For free placement and custom styles, install the script below.'));
 }
 function mode(value){
- across=value;helpMessage='';describeMode();
+ apps=false;across=value;helpMessage='';describeMode();
  if(!across)$('webHelp').open=false;
 }
+$('apps').onclick=()=>{
+ if(!v.paused)v.pause();
+ apps=across=true;helpMessage='';describeMode();
+};
 $('across').onclick=()=>mode(true);
 $('inside').onclick=()=>mode(false);
 generate.addEventListener('sticker-ready',()=>{
@@ -238,7 +267,8 @@ $('stopWeb').onclick=async()=>{
 };
 generate.onclick=async()=>{
  if(!across){large(true);return}
- if(status()==='ready'||status()==='on'){
+ if(apps&&android){$('apkLink').click();return}
+ if(!apps&&(status()==='ready'||status()==='on')){
    if(s.kind==='image'||(s.kind==='glass'&&s.blur===0)){
      helpMessage=t('跨站请选纯色或非零模糊强度。自己的图片仅留在当前页面。','Choose a solid color or nonzero blur. Personal pictures stay on this page.');describeMode();return;
    }
@@ -247,7 +277,7 @@ generate.onclick=async()=>{
  if(pipActive())return;
  try{
    if(!pip.requestPictureInPicture&&!pip.webkitSetPresentationMode)throw new Error();
-   pip.muted=true;
+   pip.controls=false;pip.muted=true;
    if(!v.paused)v.pause();
    const started=pip.play();
    started.catch(()=>{});
@@ -258,6 +288,11 @@ generate.onclick=async()=>{
    helpMessage='';describeMode();
  }catch{
    pip.pause();
+   if(apps){
+     pip.controls=true;
+     helpMessage=t('未能自动开启。请用 Safari 打开，轻点下方黑条的播放按钮，再试播放器中的画中画按钮。','Open in Safari. Play the black bar below, then try the player’s Picture in Picture button.');
+     describeMode();return;
+   }
    helpMessage=t('未能打开画中画。请按下面的步骤启用跨站脚本，或使用安卓悬浮窗。','Picture in Picture unavailable. Install the script below or use the Android overlay.');
    $('webHelp').open=true;describeMode();
  }
@@ -307,5 +342,5 @@ $('play').onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};
 function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 v.ontimeupdate=()=>{if(Number.isFinite(v.duration)&&v.duration>0){$('seek').value=v.currentTime/v.duration*1000;$('time').textContent=time(v.currentTime)}};
 $('seek').oninput=e=>{if(Number.isFinite(v.duration))v.currentTime=v.duration*e.target.value/1000;quietLater()};
-new ResizeObserver(paint).observe(stage);localize();
+localize();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

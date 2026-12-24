@@ -6,7 +6,7 @@
 
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。
 
-[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=6) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[苹果免安装](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=7) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
 
 [直接在浏览器生成贴纸](https://yu2132581-maker.github.io/Sticker/?lang=zh)
 
@@ -78,9 +78,16 @@
 
 ### iPhone 和 iPad
 
-[在 Safari 中打开 Sticker](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=6)
+[在 Safari 中打开 Sticker](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=7)
 
-**想在 B 站等网页挡字幕，换站后继续用？**
+**跨 App，免安装**
+
+在 Safari 打开上面的链接，点「生成」。等黑条出现后再切到其他 App。黑条使用系统画中画，不需要安装脚本，也不用自己选视频。
+
+位置由系统控制。切换到抖音、B 站等 App 后，新的播放或全屏操作可能中断画中画。无法保证黑条始终盖在字幕上。
+
+<details>
+<summary>想在 Safari 网页上自由摆放？展开安装跨站脚本</summary>
 
 1. 安装 [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)，打开一次。在 Safari 扩展里启用它，允许访问 Sticker 和要看视频的网站。
 2. 用 Safari [打开 Sticker 脚本](https://yu2132581-maker.github.io/Sticker/Sticker.user.js)。从页面菜单进入 Userscripts，点「安装」。
@@ -89,7 +96,7 @@
 
 换站后会沿用上次的位置。请在 Safari 里使用扩展。它无法盖住 B 站客户端或系统全屏播放器。
 
-**不装扩展**时，点「生成」会尝试打开画中画黑条。位置由系统控制，播放另一个视频时可能中断。
+</details>
 
 **只在本页使用**时，选「当前页面」再点「生成」，无需视频。可以用复习资料截图作背景。在 Safari 里点「分享」→「添加到主屏幕」即可保存网页入口。
 
@@ -110,9 +117,15 @@
 
 ### Android 手机和平板
 
-[下载 Android 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · Android 8.0 及以上
+[下载 Android 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · Android 8.0 及以上
 
-允许 Sticker 在其他应用上层显示，返回应用点「开启悬浮条」。拖动可以换位置，双击返回设置，长按关闭。
+1. 安装 APK，打开 Sticker，点「生成」。
+2. 首次允许 Sticker 在其他应用上层显示，返回时自动开启。
+3. 切到任意允许悬浮的 App。拖动调整位置，双击返回设置，长按关闭。
+
+**以后不用切回 Sticker。** 将 Sticker 添加到下拉快捷设置，直接开关悬浮条。横屏和竖屏分别记住位置。
+
+安卓使用系统悬浮窗，支持允许悬浮的全屏播放器。部分应用、受保护的视频或系统页面会隐藏悬浮窗。
 
 安卓支持整条模糊、预设色和纯黑，暂不支持自定义图片或方向渐变。
 
@@ -162,10 +175,10 @@ Sticker 只在本机内存中处理贴纸下方的屏幕像素，不保存或上
 
 </details>
 
-## 关于 Beta 3
+## 版本与测试
 
 Windows 已测试圆角、渐变、显隐、图片切换和设置保存。程序未做代码签名。
 
-安卓 APK 已通过签名校验。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
+安卓 Beta 4 的 APK 已通过签名校验，签名与 Beta 3 一致。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
 
-[全部下载](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3) · [构建与发布](PUBLISH.md) · [分享你的玩法](https://github.com/yu2132581-maker/Sticker/issues)
+[全部版本](https://github.com/yu2132581-maker/Sticker/releases) · [构建与发布](PUBLISH.md) · [分享你的玩法](https://github.com/yu2132581-maker/Sticker/issues)

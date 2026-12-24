@@ -6,7 +6,7 @@
 
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
-[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=6) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=7) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
 
 [Make a sticker in your browser](https://yu2132581-maker.github.io/Sticker/?lang=en)
 
@@ -76,9 +76,16 @@ The web app supports English and Chinese. The native apps and downloadable Beta 
 
 ### iPhone and iPad
 
-[Open Sticker in Safari](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=6)
+[Open Sticker in Safari](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=7)
 
-**Keep a sticker over subtitles as you switch websites**
+**Across apps without a download**
+
+Open the link above in Safari and tap **Generate**. Wait for the black bar before switching apps. This uses system Picture in Picture. You do not need a script or your own video.
+
+The system controls placement. Starting a video in another app or entering full-screen playback may interrupt the bar. It cannot stay pinned over subtitles in every app.
+
+<details>
+<summary>For free placement on Safari websites, install the optional script</summary>
 
 1. Install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) and open it once. Enable it in Safari extensions. Grant access to Sticker and the sites where you want to use it.
 2. [Open the Sticker script](https://yu2132581-maker.github.io/Sticker/Sticker.user.js) in Safari. Open Userscripts from the page menu and tap **Install**.
@@ -87,7 +94,7 @@ The web app supports English and Chinese. The native apps and downloadable Beta 
 
 The script saves the position across permitted pages. It cannot cover native apps or the system full-screen player. Open Sticker in Safari to use the extension.
 
-**Without an extension**, Generate tries to open a black Picture in Picture bar. The system controls its position. Starting another video may interrupt it.
+</details>
 
 **This page** works without an extension or a video. Try a photo or screenshot as the background. To add the page to your Home Screen, choose **Share → Add to Home Screen** in Safari.
 
@@ -108,9 +115,13 @@ Videos and pictures stay on your device. Once the page is cached, you can reopen
 
 ### Android phones and tablets
 
-[Download the APK](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · Android 8 or later
+[Download the APK](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · Android 8 or later
 
-Allow Sticker to display over other apps. Return to Sticker and tap 开启悬浮条 (Start overlay). Drag to move it, double-tap for settings, or press and hold to close it.
+1. Install the APK and tap 生成 (Generate).
+2. Grant permission to display over other apps. The sticker appears when you return.
+3. Switch apps. Drag to move, double-tap for settings, or press and hold to close.
+
+Add Sticker to Quick Settings to toggle it without leaving your video app. Portrait and landscape positions are saved separately. Full-screen players that allow overlays are supported. Some apps, protected videos, and system screens can hide overlays.
 
 Android supports uniform blur, preset tints, and solid black. Custom images and directional blur are not available on Android overlays yet.
 
@@ -160,10 +171,10 @@ If Windows cannot do this, Sticker uses an opaque fill. Protected video may appe
 
 </details>
 
-## About Beta 3
+## Versions and testing
 
 Windows testing covered rounded corners, gradients, visibility, image switching, and saved settings. The executable is unsigned.
 
-The Android APK passed signature verification. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
+The Android Beta 4 APK passed signature verification with the same signing certificate as Beta 3. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
 
-[All downloads](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3) · [Build guide](PUBLISH.en.md) · [Share an idea](https://github.com/yu2132581-maker/Sticker/issues)
+[All releases](https://github.com/yu2132581-maker/Sticker/releases) · [Build guide](PUBLISH.en.md) · [Share an idea](https://github.com/yu2132581-maker/Sticker/issues)

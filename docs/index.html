@@ -105,13 +105,31 @@ header .upload{margin-left:0}
 #stopWeb{margin:10px 0;min-height:36px;font-size:14px}
 #floatVideo{position:fixed;left:0;top:0;pointer-events:none;width:2px;height:1px;opacity:.01}
 #install{margin-bottom:6px}
-body.full #webMode{display:none}
+body.full #webMode,body.appMode article,body.appMode main>details:last-child{display:none}
+body.appMode main{max-width:650px}
+body.appMode #scopeTip{font-size:15px;margin:16px 0;color:#e4e8fc}
+#appCard{padding:0;overflow:hidden;border-radius:20px;background:#161d30;border:1px solid var(--line)}
+#appCard .copy{padding:20px}
+#appCard p{font-size:14px;line-height:1.7;color:#bdc7df;margin-top:9px}
+#appCard h2{font-size:18px}
+#appDemo{aspect-ratio:16/8;position:relative;background:#0f1740 url(scenes/sunset.jpg) center/cover;overflow:hidden}
+#appDemo span{position:absolute;left:14px;top:12px;color:white;background:#10132699;border-radius:16px;font-size:12px;padding:4px 10px}
+body.appMode #floatVideo{display:block;position:absolute;left:auto;right:4%;bottom:8%;top:auto;width:53%;height:auto;aspect-ratio:3/1;border-radius:12px;background:black;opacity:1;box-shadow:0 3px 14px #0005;pointer-events:auto}
+body.appMode.android #floatVideo{display:none}
+body.appMode.android #appDemo:after{content:"";position:absolute;bottom:12%;left:10%;width:80%;height:19%;background:#0b1020bd;border-radius:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.appMode #floatVideo[controls]{width:92%;height:72%;bottom:4%}
+body.appMode #install{margin-top:18px}
+body.appMode #webHelp{display:none}
+body.appMode #stopWeb{margin:0 0 16px}
+body.appMode .copy .limit{color:#aeb8d5;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+#apkLink{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:12px;margin-top:14px}
+
 </style></head>
 <body>
 <main>
 <header><img src="icon.png" alt=""><h1>Sticker</h1><button id="language" class="link" lang="en">English</button><button class="upload" id="generate" data-en="Generate">生成</button></header>
 <div id="webMode">
-<div id="mode" class="tabs"><button id="across" data-en="Across websites" aria-pressed="true">跨网站悬浮</button><button id="inside" data-en="This page" aria-pressed="false">当前页面</button></div>
+<div id="mode" class="tabs"><button id="apps" data-en="Apps" aria-pressed="false">跨 App</button><button id="across" data-en="Websites" aria-pressed="true">跨网站</button><button id="inside" data-en="This page" aria-pressed="false">当前页面</button></div>
 <p id="scopeTip" role="status"></p>
 <button id="stopWeb" hidden data-en="Stop floating">关闭悬浮</button>
 <details id="webHelp"><summary data-en="Free placement on Safari websites">Safari 跨网站自由拖动 · 一次设置</summary>
@@ -122,9 +140,22 @@ body.full #webMode{display:none}
 <li data-en="Reload this page, choose a style and tap Generate. Open a website or refresh an existing tab. Drag the sticker or tap it to resize or stop.">刷新本页，选好样式点「生成」。打开其他网站或刷新已有标签页，拖动贴纸到字幕上。轻点贴纸可缩放、切换纯黑或关闭。</li>
 </ol>
 <p data-en="Use the website inside Safari. Extensions cannot cover a native app or system full-screen video. The script shares only sticker settings across permitted pages.">请在 Safari 网页内播放。脚本无法覆盖其他 App 或系统全屏视频。脚本仅在授权页面间同步贴纸设置。</p>
-<a href="https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk" data-en="Android system overlay · APK">安卓系统悬浮窗 · 下载 APK</a>
+<a href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Android system overlay · APK">安卓系统悬浮窗 · 下载 APK</a>
 </details>
-<video id="floatVideo" src="black-bar.mp4" preload="auto" muted loop playsinline webkit-playsinline aria-hidden="true"></video>
+<div id="appCard" hidden>
+<div id="appDemo"><span data-en="Preview">效果示意</span><video id="floatVideo" src="black-bar.mp4" preload="auto" muted loop playsinline webkit-playsinline aria-label="画中画黑条" data-aria-en="Black Picture in Picture bar"></video></div>
+<div class="copy" id="appleCopy">
+<h2 data-en="Black bar · Picture in Picture">画中画黑条 · 免安装</h2>
+<p data-en="Tap Generate, then switch to another app. Drag the black bar toward a corner. Pinch to resize where supported.">点右上角「生成」，出现黑条后切换到其他 App。拖向屏幕角落，双指捏合可尝试调整大小。</p>
+<p class="limit" data-en="The system controls placement. Another video or full-screen playback may stop the bar. It cannot lock onto subtitles or blur another app.">位置由系统控制。播放其他视频或进入全屏时，黑条可能消失，无法固定到任意字幕位置，也不能模糊其他 App 的画面。</p>
+</div>
+<div class="copy" id="androidCopy" hidden>
+<h2 data-en="Android · System overlay">安卓 · 系统悬浮条</h2>
+<p data-en="Install Sticker once. Tap Generate, grant display over other apps, and return to Sticker. Then open your video app.">安装后点「生成」，首次允许在其他应用上层显示。返回 Sticker 时自动开启，直接切到你的视频 App。</p>
+<a class="upload" id="apkLink" href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Download APK · 0.8 MB">直接下载 APK · 0.8 MB</a>
+<p class="limit" data-en="Drag to move, hold to close. Some apps and protected players block overlays.">拖动调整位置，长按关闭。部分 App 和受保护的播放器会禁止悬浮窗。</p>
+</div>
+</div>
 </div>
 <details id="install"><summary data-en="iPhone &amp; iPad · Add to Home Screen">iPhone / iPad · 添加到主屏幕</summary>
 <p data-en="Open this page in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Open in Safari to use extensions.">在 Safari 打开本页，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请开启，再点「添加」。要用扩展，请直接在 Safari 里打开。</p></details>
@@ -160,11 +191,11 @@ body.full #webMode{display:none}
 </section>
 </article>
 <details><summary data-en="How to use Sticker and Android download">使用说明与安卓下载</summary>
-<p><a style="color:var(--lilac)" id="androidApp" href="https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk" data-en="Overlay other apps on Android · Download APK">安卓跨应用悬浮 · 下载 APK</a></p>
+<p><a style="color:var(--lilac)" id="androidApp" href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Overlay other apps on Android · Download APK">安卓跨应用悬浮 · 下载 APK</a></p>
 <p data-en="Pick a style and tap Generate. Drag your sticker into place or tap Edit to make changes. You can also use a photo, screenshot, or video as the background.">选好样式后点「生成」，拖动贴纸即可使用。点「返回编辑」继续调整。你也可以选照片、截图或视频做背景。</p>
 <p data-en="This page mode stays here. Use Across websites to switch tabs or install the Android app for system overlays.">「当前页面」只在本页显示。切换网站请用「跨网站悬浮」。安卓也可安装 APK 跨应用悬浮。</p>
 <p data-en="Videos and pictures stay on your device. The player remembers the position and style of your sticker. Choose your media again when you reopen the page.">视频和图片只在本机读取。会记住遮挡条的位置和外观，重新打开时需要再次选择媒体文件。</p>
 </details>
 </main>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body></html>

@@ -20,7 +20,7 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
     View surface;
     int sw,sh,bw,bh,left,top,fromX,fromY;
     float downX,downY;
-    boolean moving;
+    boolean moving,wide;
     Consumer<Boolean> observer;
     int dp(int v){return Math.round(v*getResources().getDisplayMetrics().density);}
     public IBinder onBind(Intent intent){return null;}
@@ -58,6 +58,14 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
         win=bar.getWindow();win.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
         win.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND|WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
         win.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
+        // Use a stable display frame as the player enters or leaves immersive mode.
+        if(Build.VERSION.SDK_INT>=30){
+            win.setDecorFitsSystemWindows(false);
+            WindowManager.LayoutParams attrs=win.getAttributes();
+            attrs.setFitInsetsTypes(WindowInsets.Type.displayCutout());
+            attrs.setFitInsetsIgnoringVisibility(true);
+            win.setAttributes(attrs);
+        }
         win.setGravity(Gravity.LEFT|Gravity.TOP);win.setWindowAnimations(0);
         surface=new View(ui);
         bar.setContentView(surface,new ViewGroup.LayoutParams(-1,-1));bar.setCancelable(false);
@@ -80,7 +88,8 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
                     if(moving)place(fromX+dx,fromY+dy);break;
                 case MotionEvent.ACTION_UP:
                 case MotionEvent.ACTION_CANCEL:
-                    if(moving)p.edit().putFloat("x",left/(float)Math.max(1,sw-bw)).putFloat("y",top/(float)Math.max(1,sh-bh)).apply();
+                    if(moving)p.edit().putFloat(wide?"wideX":"x",left/(float)Math.max(1,sw-bw))
+                        .putFloat(wide?"wideY":"y",top/(float)Math.max(1,sh-bh)).apply();
                     moving=false;break;
             }
             return true;
@@ -101,14 +110,15 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
         if(Build.VERSION.SDK_INT>=30){
             WindowMetrics metrics=wm.getCurrentWindowMetrics();
             Rect b=metrics.getBounds();
-            Insets inset=metrics.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
+            Insets inset=metrics.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout());
             sw=b.width()-inset.left-inset.right;sh=b.height()-inset.top-inset.bottom;
         }else{
             Point b=new Point();wm.getDefaultDisplay().getSize(b);sw=b.x;sh=b.y;
         }
-        sw=Math.max(sw,1);sh=Math.max(sh,1);
+        sw=Math.max(sw,1);sh=Math.max(sh,1);wide=sw>sh;
         bw=Math.min(sw,Math.max(dp(52),sw*p.getInt("width",76)/100));bh=Math.min(sh,dp(p.getInt("height",62)));
-        place(Math.round((sw-bw)*p.getFloat("x",.5f)),Math.round((sh-bh)*p.getFloat("y",.86f)));
+        place(Math.round((sw-bw)*p.getFloat(wide?"wideX":"x",.5f)),
+              Math.round((sh-bh)*p.getFloat(wide?"wideY":"y",wide?.88f:.86f)));
         int kind=p.getInt("kind",0);
         boolean blur=kind!=2&&Build.VERSION.SDK_INT>=31&&wm.isCrossWindowBlurEnabled();
         int strength=p.getInt("blur",kind==0?38:88);
@@ -124,7 +134,7 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
         if(Build.VERSION.SDK_INT>=31)win.setBackgroundBlurRadius(blur?dp(Math.round(strength*.48f)):0);
     }
     public void onSharedPreferenceChanged(SharedPreferences prefs,String key){apply();}
-    public void onConfigurationChanged(Configuration config){super.onConfigurationChanged(config);if(surface!=null)surface.post(this::apply);}
+    public void onConfigurationChanged(Configuration config){super.onConfigurationChanged(config);if(surface!=null){moving=false;surface.post(this::apply);surface.postDelayed(this::apply,250);}}
     public void onDestroy(){
         running=false;
         if(p!=null)p.unregisterOnSharedPreferenceChangeListener(this);
