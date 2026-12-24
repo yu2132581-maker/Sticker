@@ -1,86 +1,158 @@
-# Sticker — What Would You Stick on Your Screen?
+# Sticker
+
+**What would you stick on your screen?**
 
 [简体中文](README.md) · **English**
 
-Give your computer a pair of eyes. Perch a cat on your taskbar. Stick a handwritten “drink some water” reminder in the corner. Turn a favorite picture into a Sticker and drag it wherever it belongs.
+Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
-[Download for Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe) · [Download for Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · [Open the web player](https://yu2132581-maker.github.io/Sticker/?lang=en) · [All downloads](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3)
+[Try it online](https://yu2132581-maker.github.io/Sticker/?lang=en) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk)
 
-## Who’s keeping an eye on you today?
+## Who’s keeping an eye on you?
 
-<p align="center">
-  <a href="preview/yellow-eyes.jpg"><img src="preview/yellow-eyes.jpg" width="31%" alt="A yellow character peeking up with wide green eyes"></a>
-  <a href="preview/gray-blue-eyes.jpg"><img src="preview/gray-blue-eyes.jpg" width="38%" alt="A close-up of gray-blue eyes beneath dark hair"></a>
-  <a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" width="28%" alt="A pink-haired character looking at you with wide blue eyes"></a>
-</p>
+Studying for finals? Put a pair of eyes in the corner of your screen. Every time you look up from your notes, someone’s looking right back.
 
-Studying for finals? Turn a favorite picture into a pair of eyes and park them in the corner of your screen. Every time you look up from your notes, someone’s looking right back.
+<p><a href="preview/yellow-eyes.jpg"><img src="preview/yellow-eyes.jpg" alt="A yellow character peeking up with wide green eyes" width="100%"></a></p>
 
-**Try it on Windows.** Open one of the pictures above and save it. Choose Image (图片), drag the file into the preview, and select Crop to fill (铺满裁剪). Make the overlay wide and short, then move the vertical crop slider (上下取景) until just the eyes peek through.
+<p><a href="preview/gray-blue-eyes.jpg"><img src="preview/gray-blue-eyes.jpg" alt="Gray-blue eyes beneath dark hair" width="100%"></a></p>
 
-## What else can you do with a sticker?
+<p><a href="preview/watchful-eyes.jpg"><img src="preview/watchful-eyes.jpg" alt="A pink-haired character with wide blue eyes" width="100%"></a></p>
 
-Use a picture, frosted glass, or a solid color to cover anything you’d rather keep out of sight.
+### Make your own sticker
 
-- **Quiz yourself.** Hide the answer key behind a sticker until you’ve worked through the problem.
+1. Tap a picture above to save it or choose one of your own.
+2. On Windows, select **Image** (图片) and drag the file into the preview.
+3. Choose **Crop to fill** (铺满裁剪). Make the sticker wide and short, then move the vertical crop slider (上下取景) until just the eyes peek through.
+
+### More ways to play
+
+- **Quiz yourself.** Hide the answer key behind a sticker until you’ve solved the problem.
 - **Keep the suspense.** Cover the score with your team’s logo while watching a replay.
-- **Practice listening.** Blur the subtitles, listen to a line, then press `Ctrl + Alt + B` on Windows to check what you heard.
+- **Practice listening.** Blur the subtitles, then reveal them to check what you heard.
 
 ## Frosted glass
 
-![Four blur directions and the same subtitles before and after blurring](preview/gallery-en.png)
+Choose **Glass** on the web or 毛玻璃 on Windows. Set the blur to zero, then slide it up to see the same line of subtitles fade away.
 
-## Choose a version
+**Fully clear**
 
-| Platform | Get started | Available styles |
-| --- | --- | --- |
-| Windows | Quit any older version and run `Sticker.exe`. | Always-on-top images, solid colors, uniform blur, and four blur directions |
-| Android phones and tablets | Install `Sticker-Android-beta3.apk` and allow Sticker to display over other apps. | Adjustable uniform blur, preset tints, and solid black |
-| iPhone, iPad, and desktop browsers | Open the web player and choose a local video. Browsers that support local HTML can also open `Sticker-Web.html`. | Images, solid colors, uniform blur, and four blur directions inside the player |
+<p><a href="preview/frost/clear.jpg"><img src="preview/frost/clear.jpg" alt="The full line of subtitles is visible." width="100%"></a></p>
 
-The online player has an English switch. The Windows and Android apps and the downloadable Beta 3 HTML file use Chinese controls. Android overlays do not support custom images yet.
+**Gradual blur from left to right**
 
-## Adjust the blur
+<p><a href="preview/frost/gradient.jpg"><img src="preview/frost/gradient.jpg" alt="The first few characters are clear and the rest fade into the background." width="100%"></a></p>
 
-Try the beam, sunset, aurora, city, and subtitle scenes. In the Windows app or web player, set blur to zero for a clear view, then increase it until the text fades out. Pick one of 12 colors or choose a custom tint.
+**Uniform blur**
 
-Use the direction menu to fade from clear to blurred across the overlay. To hide text completely, choose an opaque solid color.
+<p><a href="preview/frost/uniform.jpg"><img src="preview/frost/uniform.jpg" alt="The blur covers the entire line of subtitles." width="100%"></a></p>
+
+### Pick a tint and direction
+
+Choose one of 12 presets or mix your own color. Use **Blur direction** to decide which edge stays clear.
+
+**Sunset** · Peach, blurring to the right
+
+<p><a href="preview/frost/sunset.jpg"><img src="preview/frost/sunset.jpg" alt="A peach sticker over mountains at sunset, clear on the left and blurred on the right." width="100%"></a></p>
+
+**City lights** · Mint, blurring to the left
+
+<p><a href="preview/frost/city.jpg"><img src="preview/frost/city.jpg" alt="A mint sticker over the skyline, clear on the right and blurred on the left." width="100%"></a></p>
+
+**Aurora** · Indigo, blurring downward
+
+<p><a href="preview/frost/aurora.jpg"><img src="preview/frost/aurora.jpg" alt="An indigo sticker over the northern lights, clear at the top and blurred at the bottom." width="100%"></a></p>
+
+**Blue beam** · Pink, blurring upward
+
+<p><a href="preview/frost/beam.jpg"><img src="preview/frost/beam.jpg" alt="A pink sticker across a blue beam, clear at the bottom and blurred at the top." width="100%"></a></p>
+
+[Try these scenes in the web player](https://yu2132581-maker.github.io/Sticker/?lang=en)
+
+## Use Sticker on your device
+
+The online player supports English and Chinese. The native apps and downloadable Beta 3 HTML file use Chinese controls.
+
+### iPhone, iPad, and desktop browsers
+
+[Open the player](https://yu2132581-maker.github.io/Sticker/?lang=en) · [Download standalone HTML](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Web.html)
+
+In Safari, choose **Share → Add to Home Screen**. Select a local video and tap **Expand** to keep your sticker visible.
+
+Use images, solid colors, or four blur directions inside the player. Stickers cannot appear over other apps, system full-screen video, or picture-in-picture.
+
+<details>
+<summary>Tablet preview and offline use</summary>
+
+<p><a href="preview/tablet-en.png"><img src="preview/tablet-en.png" alt="English web player on a tablet" width="100%"></a></p>
+
+Videos and pictures stay on your device. Once the page is cached, you can reopen it offline and select your media again. The standalone file requires a browser that can run scripts in local HTML files.
+
+**The same frame before and after blur**
+
+<p><a href="preview/frost/original.jpg"><img src="preview/frost/original.jpg" alt="Web player with blur set to zero." width="100%"></a></p>
+
+<p><a href="preview/frost/blurred.jpg"><img src="preview/frost/blurred.jpg" alt="Web player with blur set to 21 pixels." width="100%"></a></p>
+
+</details>
+
+### Android phones and tablets
+
+[Download the APK](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · Android 8 or later
+
+Allow Sticker to display over other apps. Return to Sticker and tap 开启悬浮条 (Start overlay). Drag to move it, double-tap for settings, or press and hold to close it.
+
+Android supports uniform blur, preset tints, and solid black. Custom images and directional blur are not available on Android overlays yet.
+
+<details>
+<summary>Why do I see a solid color?</summary>
+
+Live blur requires Android 12 or later with cross-window blur enabled. Otherwise Sticker uses an opaque fill.
+
+Some apps block overlays. Sticker does not require screen recording, internet, or accessibility permissions.
+
+</details>
 
 ### Windows
 
-![Windows preview scenes and a comparison of clear, gradient, and uniform blur](preview/glass-en.png)
+[Download Sticker.exe](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
 
-Drag the overlay with the left mouse button. Right-click it to change its appearance. Closing the settings window leaves the overlay running. Double-click the system tray icon to reopen settings.
+Quit any older version and run the file. The sticker floats above other windows. Drag to move it or right-click to change its style. Double-click the tray icon to reopen settings.
 
-| Shortcut | Action |
-| --- | --- |
-| Ctrl + Alt + B | Show or hide the overlay |
-| Ctrl + Alt + Arrow keys | Adjust width and height |
-| Ctrl + Alt + S | Open settings |
-| Esc | Quit Sticker |
+<details>
+<summary>Keyboard shortcuts and Windows previews</summary>
 
-**Screenshots, recordings, and screen shares may reveal the original content. Never rely on Sticker to hide sensitive information.** Frosted glass processes the covered pixels in memory without saving or uploading them. To avoid capturing itself, Sticker asks Windows to exclude the overlay from screen capture. If Windows cannot do this, Sticker uses an opaque fill. Protected video may appear black.
+- `Ctrl + Alt + B` shows or hides the sticker.
+- `Ctrl + Alt + S` opens settings.
+- `Ctrl + Alt + Arrow keys` adjusts the width and height.
+- `Esc` quits Sticker.
+
+<p><a href="preview/frost/windows-beam.png"><img src="preview/frost/windows-beam.png" alt="Blue beam" width="100%"></a></p>
+
+<p><a href="preview/frost/windows-sunset.png"><img src="preview/frost/windows-sunset.png" alt="Sunset" width="100%"></a></p>
+
+<p><a href="preview/frost/windows-aurora.png"><img src="preview/frost/windows-aurora.png" alt="Aurora" width="100%"></a></p>
+
+<p><a href="preview/frost/windows-city.png"><img src="preview/frost/windows-city.png" alt="City lights" width="100%"></a></p>
 
 Settings are stored in `%LOCALAPPDATA%\SubtitleMaskCN\settings.xml`.
 
-### Android
+</details>
 
-On Android 8 or later, grant overlay permission, return to Sticker, and tap 开启悬浮条 (Start overlay). Drag to move it, double-tap to return to settings, or press and hold to close it. Try dragging it over the sample pictures in the app.
+> **Screenshots, recordings, and screen shares may reveal the original content.** Never rely on Sticker to hide sensitive information. For complete coverage on your own screen, choose an opaque solid color.
 
-Live blur requires Android 12 or later with cross-window blur enabled. Otherwise Sticker uses an opaque fill. Some apps block overlays. Sticker does not require screen recording, internet, or accessibility permissions.
+<details>
+<summary>How Windows handles frosted glass</summary>
 
-### Web player
+Sticker processes the pixels beneath the sticker in memory without saving or uploading them. To avoid capturing itself repeatedly, it asks Windows to exclude the sticker from screen capture.
 
-On iPhone or iPad, open the [English player](https://yu2132581-maker.github.io/Sticker/?lang=en) in Safari and choose **Share → Add to Home Screen**. Select a local video and tap **Expand** to keep the overlay visible. It only covers video inside this page. It cannot appear over other apps, the system full-screen player, or picture-in-picture.
+If Windows cannot do this, Sticker uses an opaque fill. Protected video may appear black.
 
-Videos and images stay on your device. Once the page is cached, you can reopen it offline and select your media again.
+</details>
 
-![English web player on a tablet](preview/tablet-en.png)
+## About Beta 3
 
-## Testing
+Windows testing covered rounded corners, gradients, visibility, image switching, and saved settings. The executable is unsigned.
 
-Beta 3 was tested on Windows for rounded corners, gradients, visibility controls, image switching, and saved settings. The Windows executable is unsigned. The Android APK passed signature verification. The web player was tested in Chromium at phone and tablet sizes. Testing on physical Android and iOS devices is still pending.
+The Android APK passed signature verification. The web player was tested in Chromium at phone and tablet sizes. Testing on physical Android and iOS devices is pending.
 
-**What’s on your screen?** Share your ideas in [Issues](https://github.com/yu2132581-maker/Sticker/issues).
-
-[Build and release instructions](PUBLISH.en.md)
+[All downloads](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3) · [Build guide](PUBLISH.en.md) · [Share an idea](https://github.com/yu2132581-maker/Sticker/issues)
