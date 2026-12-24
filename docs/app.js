@@ -1,6 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id),bar=$('glass'),v=$('video'),stage=$('stage');
-const requested=new URLSearchParams(location.search).get('lang');
+const query=new URLSearchParams(location.search);
+const requested=query.get('lang');
+const apple=query.get('platform')==='apple'||/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('install').hidden=!apple||!!navigator.standalone||location.protocol==='file:';
+$('androidApp').parentElement.hidden=apple||location.protocol==='file:';
+if(apple||location.protocol==='file:'){
+ const summary=document.querySelector('main>details:last-child summary');
+ summary.dataset.en='How to use Sticker';summary.textContent='使用说明';
+}
 let language='zh';
 try{language=localStorage.getItem('sticker-lang')||language}catch{}
 if(requested==='en'||requested==='zh')language=requested;
@@ -29,8 +37,10 @@ swatches.forEach(color=>{
  const b=document.createElement('button');
  b.style.background=color;b.onclick=()=>{s[s.kind]=color;paint();save()};$('palette').appendChild(b);
 });
+let photoURL='',photoRatio=0,mediaId=0;
 const messages={
- intro:['拖动毛玻璃条调整位置。打开本地视频即可使用。','Drag the sticker to move it. Open a video from your device to get started.'],
+ intro:['拖动预览中的贴纸调整位置。','Drag the sticker to position it in the preview.'],
+ photo:['背景照片仅在本机显示。','Your background photo stays on this device.'],
  unsupported:['此浏览器不支持背景模糊，已使用不透明底色。','This browser does not support background blur. Sticker is using a solid color.'],
  picture:['无法显示这张图片，请尝试 JPG 或 PNG。','Unable to open this image. Try a JPG or PNG file.'],
  video:['浏览器无法播放此文件，请尝试 H.264 编码的 MP4 视频。','Unable to play this file. Try an MP4 video encoded with H.264.'],
@@ -58,7 +68,7 @@ function localize(){
  const englishScenes=['Beam','Sunset','Aurora','City','Text'];
  Array.from($('demos').children).forEach((b,i)=>b.textContent=t(scenes[i],englishScenes[i]));
  Array.from($('palette').children).forEach((b,i)=>b.setAttribute('aria-label',t('选择颜色 ','Choose color ')+swatches[i]));
- $('wide').textContent=document.body.classList.contains('full')?t('退出放大','Shrink'):t('放大画面','Expand');
+
  $('play').textContent=v.paused?t('播放','Play'):t('暂停','Pause');
  showNotice(notice);
  paint();
@@ -71,11 +81,16 @@ $('language').onclick=()=>{
    url.searchParams.set('lang',language);
    history.replaceState(null,'',url);
  }
- localize();
+ localize();helpMessage="";describeMode();
 };
 $('flow').onchange=()=>{s.flow=$('flow').selectedIndex;paint();save()};
+// Keep the sticker's aspect ratio when a landscape preview opens on a portrait screen.
+function stickerHeight(){
+ if(!document.body.classList.contains('full')||!v.hidden||!stage.clientHeight)return s.h;
+ return Math.min(s.h,s.h*stage.clientWidth/stage.clientHeight/(photoRatio||16/9));
+}
 function locate(){
- s.x=limit(s.x,s.w/2,100-s.w/2);s.y=limit(s.y,s.h/2,100-s.h/2);
+ s.x=limit(s.x,s.w/2,100-s.w/2);const h=stickerHeight();s.y=limit(s.y,h/2,100-h/2);
  bar.style.left=s.x+'%';bar.style.top=s.y+'%';
 }
 function paint(){
@@ -87,8 +102,9 @@ function paint(){
  $('tone').textContent=frost?t('玻璃色调','Glass tint'):t('底色','Background');$('tint').value=s[s.kind];
  for(const b of document.querySelectorAll('[data-kind]'))b.setAttribute('aria-pressed',String(b.dataset.kind===s.kind));
  $('imageBox').hidden=!image;
- $('demos').hidden=$('sky').hidden;
- $('sky').style.backgroundImage='url("'+skies[s.scene]+'")';
+ $('demos').hidden=!v.hidden||!!photoURL;
+ $('sky').style.backgroundImage='url("'+(photoURL||skies[s.scene])+'")';
+ $('sky').classList.toggle('fit',!!photoURL||s.scene===4);
  Array.from($('demos').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s.scene)));
  Array.from($('palette').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(swatches[i]===s[s.kind])));
  $('directionRow').hidden=!frost;$('flow').selectedIndex=s.flow;
@@ -97,8 +113,9 @@ function paint(){
  const weight=Math.min(1,s.blur/12);
  const blur=frost&&canBlur&&!ramp?'blur('+s.blur+'px) saturate('+(100+weight*30)+'%)':'none';
  const tint=frost&&canBlur?s.glass+Math.round(s.shade*2.55*weight).toString(16).padStart(2,'0'):s[s.kind];
- const radius=Math.min(stage.clientHeight*s.h,stage.clientWidth*s.w)*s.r/10000;
- Object.assign(bar.style,{width:s.w+'%',height:s.h+'%',borderRadius:radius+'px',
+ const height=stickerHeight();
+ const radius=Math.min(stage.clientHeight*height,stage.clientWidth*s.w)*s.r/10000;
+ Object.assign(bar.style,{width:s.w+'%',height:height+'%',borderRadius:radius+'px',
    backgroundColor:ramp?'transparent':tint,opacity:frost&&s.blur===0?'0':'1',backgroundImage:image&&pictureURL?'url("'+pictureURL+'")':'none',
    backdropFilter:blur,webkitBackdropFilter:blur});
  bar.replaceChildren();
@@ -119,12 +136,15 @@ function paint(){
    bar.appendChild(rim);
  }
  locate();bar.hidden=hidden;
- $('hide').textContent=$('show').textContent=hidden?t('显示遮挡','Show sticker'):t('隐藏遮挡','Hide sticker');
+ $('hide').textContent=$('show').textContent=hidden?t('显示贴纸','Show sticker'):t('隐藏贴纸','Hide sticker');
 }
 bar.onpointerdown=e=>{const b=stage.getBoundingClientRect();drag={id:e.pointerId,ox:e.clientX-s.x*b.width/100,oy:e.clientY-s.y*b.height/100};bar.setPointerCapture(e.pointerId)};
 bar.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;s.x=(e.clientX-drag.ox)*100/stage.clientWidth;s.y=(e.clientY-drag.oy)*100/stage.clientHeight;locate()};
 bar.onlostpointercapture=()=>{drag=null;save()};
-for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{s.kind=b.dataset.kind;hidden=false;paint();save();if(s.kind==='image'&&!pictureURL)$('pic').click()};
+for(const b of document.querySelectorAll('[data-kind]'))b.onclick=()=>{
+ if(b.dataset.kind==='image'&&!pictureURL){$('pic').click();return}
+ s.kind=b.dataset.kind;if(s.kind==='image')mode(false);hidden=false;paint();save();
+};
 $('reset').onclick=()=>{s={...defaults};hidden=false;paint();save()};
 $('center').onclick=()=>{s.x=50;s.y=80;hidden=false;paint();save()};
 $('hide').onclick=$('show').onclick=()=>{hidden=!hidden;paint()};
@@ -133,7 +153,7 @@ $('selectImg').onclick=()=>$('pic').click();
 $('pic').onchange=e=>{
  const file=e.target.files[0];if(!file)return;
  const tmp=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{if(pictureURL)URL.revokeObjectURL(pictureURL);pictureURL=tmp;s.kind='image';paint()};
+ img.onload=()=>{if(pictureURL)URL.revokeObjectURL(pictureURL);pictureURL=tmp;s.kind='image';mode(false);hidden=false;paint();save()};
  img.onerror=()=>{URL.revokeObjectURL(tmp);showNotice('picture')};
  img.src=tmp;e.target.value='';
 };
@@ -143,34 +163,144 @@ function quietLater(){
 }
 function fitVideo(){
  const container=$('player'),style=getComputedStyle(container);
- const ratio=(!v.hidden&&v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:16/9;
+ const ratio=(!v.hidden&&v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:(photoRatio||16/9);
  const wide=document.body.classList.contains('full');
  const w=container.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
  const h=wide?container.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom):window.innerHeight*.57;
- const span=Math.min(w,h*ratio);
- stage.style.width=span+'px';stage.style.height=(span/ratio)+'px';stage.style.margin='0 auto';
+ const board=wide&&v.hidden;
+ const span=board?w:Math.min(w,h*ratio);
+ stage.style.width=span+'px';
+ stage.style.height=(board?Math.max(1,h-container.querySelector('.controls').offsetHeight):span/ratio)+'px';
+ stage.style.margin='0 auto';
  paint();
 }
 v.onloadedmetadata=fitVideo;
 window.addEventListener('resize',fitVideo);
 new ResizeObserver(fitVideo).observe($('player'));
+new ResizeObserver(fitVideo).observe(document.querySelector('.controls'));
 function large(on){
- document.body.classList.toggle('full',on);document.body.classList.remove('quiet');$('wide').textContent=on?t('退出放大','Shrink'):t('放大画面','Expand');
+ document.body.classList.toggle('full',on);document.body.classList.remove('quiet');
+ if(on)hidden=false;
+ for(const node of document.querySelectorAll('header,section,#demos,#info,main>details,#androidApp'))node.inert=on;
  quietLater();fitVideo();
+ (on?$('wide'):$('generate')).focus({preventScroll:true});
 }
-$('wide').onclick=()=>large(!document.body.classList.contains('full'));
+const generate=$('generate'),pip=$('floatVideo');
+let across=navigator.onLine!==false,helpMessage='',timer;
+const status=()=>generate.dataset.extension;
+const pipActive=()=>document.pictureInPictureElement===pip||pip.webkitPresentationMode==='picture-in-picture';
+function describeMode(){
+ const installed=status()==='ready'||status()==='on';
+ $('across').setAttribute('aria-pressed',String(across));
+ $('inside').setAttribute('aria-pressed',String(!across));
+ $('webHelp').hidden=!across;
+ $('stopWeb').hidden=!(status()==='on'||pipActive());
+ $('scopeTip').textContent=helpMessage||(!across
+  ?t('在本页生成贴纸。照片和视频可选。','Use a sticker here. Photos and videos are optional.')
+  :installed?status()==='on'
+   ?t('已开启。切到获准的网站，拖到字幕上。轻点贴纸可缩放或关闭。','Active on permitted websites. Drag to place, tap to resize or stop.')
+   :t('扩展已连接。点「生成」，再切换网站。支持纯色和均匀毛玻璃。','Extension connected. Generate a solid or frosted sticker, then switch sites.')
+  :pipActive()?t('黑条已打开。可切换网站，位置由系统控制。','Black bar open. The system controls its placement.')
+  :t('点「生成」试用画中画黑条，位置由系统控制。要自由拖到字幕上，请按下方说明安装脚本。','Generate a black Picture in Picture bar. For free placement and custom styles, install the script below.'));
+}
+function mode(value){
+ across=value;helpMessage='';describeMode();
+ if(!across)$('webHelp').open=false;
+}
+$('across').onclick=()=>mode(true);
+$('inside').onclick=()=>mode(false);
+generate.addEventListener('sticker-ready',()=>{
+ clearTimeout(timer);
+ helpMessage=status()==='error'?t('扩展无法保存，请检查权限。','Check extension permissions.'):'';describeMode();
+});
+function command(active){
+ generate.dataset.sticker=JSON.stringify({active,en:language==='en',kind:s.kind,w:s.w,h:s.h,r:s.r,
+   blur:s.blur,shade:s.shade,tint:s[s.kind]});
+ clearTimeout(timer);
+ timer=setTimeout(()=>{helpMessage=t('扩展没有响应，请刷新页面。','Reload this page to reconnect the extension.');describeMode()},3500);
+ generate.dispatchEvent(new Event('sticker-command'));
+}
+function pipChanged(){
+ helpMessage='';
+ if(!pipActive())pip.pause();
+ describeMode();
+}
+pip.addEventListener('enterpictureinpicture',pipChanged);
+pip.addEventListener('leavepictureinpicture',pipChanged);
+pip.addEventListener('webkitpresentationmodechanged',pipChanged);
+$('stopWeb').onclick=async()=>{
+ if(status()==='on')command(false);
+ try{
+   if(document.pictureInPictureElement===pip)await document.exitPictureInPicture();
+   else if(pipActive())pip.webkitSetPresentationMode('inline');
+ }catch{}
+ pip.pause();describeMode();
+};
+generate.onclick=async()=>{
+ if(!across){large(true);return}
+ if(status()==='ready'||status()==='on'){
+   if(s.kind==='image'||(s.kind==='glass'&&s.blur===0)){
+     helpMessage=t('跨站请选纯色或非零模糊强度。自己的图片仅留在当前页面。','Choose a solid color or nonzero blur. Personal pictures stay on this page.');describeMode();return;
+   }
+   command(true);return;
+ }
+ if(pipActive())return;
+ try{
+   if(!pip.requestPictureInPicture&&!pip.webkitSetPresentationMode)throw new Error();
+   pip.muted=true;
+   if(!v.paused)v.pause();
+   const started=pip.play();
+   started.catch(()=>{});
+   if(pip.readyState<2)await Promise.race([started,new Promise((_,reject)=>setTimeout(reject,3500))]);
+   if(document.pictureInPictureEnabled&&pip.requestPictureInPicture)await pip.requestPictureInPicture();
+   else if(pip.webkitSetPresentationMode&&pip.webkitSupportsPresentationMode?.('picture-in-picture')!==false)pip.webkitSetPresentationMode('picture-in-picture');
+   else throw new Error();
+   helpMessage='';describeMode();
+ }catch{
+   pip.pause();
+   helpMessage=t('未能打开画中画。请按下面的步骤启用跨站脚本，或使用安卓悬浮窗。','Picture in Picture unavailable. Install the script below or use the Android overlay.');
+   $('webHelp').open=true;describeMode();
+ }
+};
+describeMode();
+$('wide').onclick=()=>large(false);
 window.onkeydown=e=>{if(e.key==='Escape')large(false)};
-stage.onclick=e=>{if(e.target!==bar&&document.body.classList.contains('full')){document.body.classList.toggle('quiet');quietLater()}};
+stage.onclick=e=>{if(!v.hidden&&e.target!==bar&&document.body.classList.contains('full')){document.body.classList.toggle('quiet');quietLater()}};
 $('choose').onclick=()=>$('file').click();
+function clearMedia(){
+ mediaId++;
+ v.pause();
+ if(videoURL){v.removeAttribute('src');v.load();URL.revokeObjectURL(videoURL)}
+ if(photoURL)URL.revokeObjectURL(photoURL);
+ videoURL=photoURL=fileName='';photoRatio=0;
+ document.body.classList.remove('has-video','quiet');
+ for(const id of ['video','play','seek','time','clearMedia'])$(id).hidden=true;
+ $('seek').value=0;$('time').textContent='0:00';
+ $('sky').hidden=false;showNotice(canBlur?'intro':'unsupported');fitVideo();
+}
+$('clearMedia').onclick=clearMedia;
 $('file').onchange=e=>{
  const file=e.target.files[0];if(!file)return;
- v.pause();if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);v.src=videoURL;
- for(const id of ['video','play','seek','time'])$(id).hidden=false;
- if(!$('sky').hidden&&s.y===50)s.y=76;$('sky').hidden=true;$('demos').hidden=true;fileName=file.name;showNotice('file');
- e.target.value='';v.play().catch(()=>{});
+ e.target.value='';
+ const tmp=URL.createObjectURL(file);
+ if(file.type.startsWith('image/')){
+   const image=new Image(),id=++mediaId;
+   image.onload=()=>{
+     if(id!==mediaId){URL.revokeObjectURL(tmp);return}
+     mode(false);clearMedia();photoURL=tmp;photoRatio=image.naturalWidth/image.naturalHeight;
+     $('clearMedia').hidden=false;showNotice('photo');fitVideo();
+   };
+   image.onerror=()=>{URL.revokeObjectURL(tmp);if(id===mediaId)showNotice('picture')};
+   image.src=tmp;return;
+ }
+ const fromDemo=!photoURL&&v.hidden;
+ mode(false);clearMedia();videoURL=tmp;v.src=videoURL;
+ document.body.classList.add('has-video');
+ for(const id of ['video','play','seek','time','clearMedia'])$(id).hidden=false;
+ if(fromDemo&&s.y===50)s.y=76;
+ $('sky').hidden=true;fileName=file.name;showNotice('file');fitVideo();v.play().catch(()=>{});
 };
-v.onerror=()=>{large(false);showNotice('video');for(const id of ['video','play','seek','time'])$(id).hidden=true;$('sky').hidden=false;fitVideo()};
+v.onerror=()=>{if(!videoURL)return;clearMedia();large(false);showNotice('video')};
 v.onplay=()=>{$('play').textContent=t('暂停','Pause');quietLater()};
 v.onpause=()=>{$('play').textContent=t('播放','Play');clearTimeout(idle);document.body.classList.remove('quiet')};
 $('play').onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause()};

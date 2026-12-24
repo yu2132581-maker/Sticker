@@ -6,7 +6,9 @@
 
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
-[Try it online](https://yu2132581-maker.github.io/Sticker/?lang=en) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=6) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+
+[Make a sticker in your browser](https://yu2132581-maker.github.io/Sticker/?lang=en)
 
 ## Who’s keeping an eye on you?
 
@@ -70,22 +72,31 @@ Choose one of 12 presets or mix your own color. Use **Blur direction** to decide
 
 ## Use Sticker on your device
 
-The online player supports English and Chinese. The native apps and downloadable Beta 3 HTML file use Chinese controls.
+The web app supports English and Chinese. The native apps and downloadable Beta 3 HTML file use Chinese controls.
 
-### iPhone, iPad, and desktop browsers
+### iPhone and iPad
 
-[Open the player](https://yu2132581-maker.github.io/Sticker/?lang=en) · [Download standalone HTML](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Web.html)
+[Open Sticker in Safari](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=6)
 
-In Safari, choose **Share → Add to Home Screen**. Select a local video and tap **Expand** to keep your sticker visible.
+**Keep a sticker over subtitles as you switch websites**
 
-Use images, solid colors, or four blur directions inside the player. Stickers cannot appear over other apps, system full-screen video, or picture-in-picture.
+1. Install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) and open it once. Enable it in Safari extensions. Grant access to Sticker and the sites where you want to use it.
+2. [Open the Sticker script](https://yu2132581-maker.github.io/Sticker/Sticker.user.js) in Safari. Open Userscripts from the page menu and tap **Install**.
+3. Reload Sticker in Safari. Select **Across websites**, choose a solid color or uniform blur, and tap **Generate**.
+4. Switch to a permitted site and play the video inline. Refresh existing tabs if needed. Drag the sticker onto the subtitles. Tap it to resize, switch to black, or stop.
+
+The script saves the position across permitted pages. It cannot cover native apps or the system full-screen player. Open Sticker in Safari to use the extension.
+
+**Without an extension**, Generate tries to open a black Picture in Picture bar. The system controls its position. Starting another video may interrupt it.
+
+**This page** works without an extension or a video. Try a photo or screenshot as the background. To add the page to your Home Screen, choose **Share → Add to Home Screen** in Safari.
 
 <details>
 <summary>Tablet preview and offline use</summary>
 
 <p><a href="preview/tablet-en.png"><img src="preview/tablet-en.png" alt="English web player on a tablet" width="100%"></a></p>
 
-Videos and pictures stay on your device. Once the page is cached, you can reopen it offline and select your media again. The standalone file requires a browser that can run scripts in local HTML files.
+Videos and pictures stay on your device. Once the page is cached, you can reopen it offline and select your media again. You can also use the web app in desktop and Android browsers.
 
 **The same frame before and after blur**
 
@@ -153,6 +164,6 @@ If Windows cannot do this, Sticker uses an opaque fill. Protected video may appe
 
 Windows testing covered rounded corners, gradients, visibility, image switching, and saved settings. The executable is unsigned.
 
-The Android APK passed signature verification. The web player was tested in Chromium at phone and tablet sizes. Testing on physical Android and iOS devices is pending.
+The Android APK passed signature verification. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
 
 [All downloads](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3) · [Build guide](PUBLISH.en.md) · [Share an idea](https://github.com/yu2132581-maker/Sticker/issues)

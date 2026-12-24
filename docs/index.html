@@ -9,6 +9,7 @@
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.png">
+<meta name="description" content="在 iPhone、iPad、安卓和电脑上生成贴纸，可用图片、纯色或毛玻璃，无需视频。">
 <title>Sticker</title>
 <style>
 *{box-sizing:border-box}
@@ -38,7 +39,29 @@ video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;backgr
 #glass:active{cursor:grabbing}
 .controls{gap:8px;background:#181f33;padding:10px 12px}
 .controls button{padding:0 8px;min-height:34px;font-size:13px;background:transparent}
-#wide{margin-left:auto}#time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#generate{min-width:76px}
+#install{margin:0 0 14px}
+#install summary{font-weight:600;font-size:14px}
+#install p{padding:10px 14px;background:#161d30;border-radius:12px;margin:0;color:#ced3ed}
+#install a{color:#c6c6ff;text-underline-offset:3px}
+@media(display-mode:standalone){#install{display:none}}
+body.full #install{display:none}
+#choose,#wide{margin-left:auto;color:#c6c2ff}
+body:not(.full) #wide,body.full #choose,body.full #clearMedia{display:none}
+body.full #wide{background:var(--lilac);color:#161435;padding:0 14px;font-weight:600}
+body.has-video:not(.full) .controls{flex-wrap:wrap}
+body.has-video:not(.full) #seek{min-width:35%}
+body.has-video:not(.full) #time{margin-right:10%}
+body.has-video .controls button{padding:0 5px}
+body.has-video.full #wide{padding:0 9px}
+body.full #player{height:100%;height:100dvh}
+body.full:not(.has-video) #player{justify-content:flex-start}
+body.full:not(.has-video) .controls{position:static;flex:none;width:100%;padding:10px 15px}
+body.full:not(.has-video) #stage{aspect-ratio:auto}
+body.full:not(.has-video) #sky.fit{background-color:#11182a;background-size:contain}
+body:not(.has-video) #play,body:not(.has-video) #seek,body:not(.has-video) #time{display:none}
+@media(max-width:380px){body.has-video .controls{gap:2px}body.has-video .controls button{font-size:12px;padding:0 3px}}
+#time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{accent-color:var(--lilac);width:100%;margin:0;min-height:32px;cursor:pointer;min-width:0}
 #seek{flex:1}
 p,summary,.muted{color:#a2abc7;font-size:13px}
@@ -72,42 +95,76 @@ header .upload{margin-left:0}
  :lang(en) .controls button{padding:0 3px;font-size:12px}
  :lang(en) .line{grid-template-columns:74px minmax(50px,1fr) 42px;gap:6px}
 }
+#mode{margin:0 0 8px}
+#mode button{min-height:36px}
+#scopeTip{line-height:1.6;color:#c9d0eb}
+#webHelp{margin:4px 0 14px}
+#webHelp a{color:#c1baff;text-underline-offset:3px}
+#webHelp li{padding:3px 0;font-size:14px;line-height:1.6}
+#webHelp ol{padding-left:22px;margin:3px 0 12px}
+#stopWeb{margin:10px 0;min-height:36px;font-size:14px}
+#floatVideo{position:fixed;left:0;top:0;pointer-events:none;width:2px;height:1px;opacity:.01}
+#install{margin-bottom:6px}
+body.full #webMode{display:none}
 </style></head>
 <body>
 <main>
-<header><img src="icon.png" alt=""><h1>Sticker</h1><button id="language" class="link" lang="en">English</button><button class="upload" id="choose" data-en="＋ Open video">＋ 打开视频</button><input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm"></header>
+<header><img src="icon.png" alt=""><h1>Sticker</h1><button id="language" class="link" lang="en">English</button><button class="upload" id="generate" data-en="Generate">生成</button></header>
+<div id="webMode">
+<div id="mode" class="tabs"><button id="across" data-en="Across websites" aria-pressed="true">跨网站悬浮</button><button id="inside" data-en="This page" aria-pressed="false">当前页面</button></div>
+<p id="scopeTip" role="status"></p>
+<button id="stopWeb" hidden data-en="Stop floating">关闭悬浮</button>
+<details id="webHelp"><summary data-en="Free placement on Safari websites">Safari 跨网站自由拖动 · 一次设置</summary>
+<ol>
+<li><a href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener" data-en="Install Userscripts">安装 Userscripts</a><span data-en=" and open the app once.">，安装后打开一次。</span></li>
+<li data-en="Enable Userscripts in Safari extensions. Allow this Sticker page and the sites you want to use.">在 Safari 扩展里启用 Userscripts，允许访问 Sticker 和你想使用的网站。</li>
+<li><a href="./Sticker.user.js" target="_blank" rel="noopener" data-en="Open the Sticker script">打开 Sticker 脚本</a><span data-en=" in Safari. In the page menu, open Userscripts and tap Install.">，在 Safari 的页面菜单中点 Userscripts，选择「安装」。</span></li>
+<li data-en="Reload this page, choose a style and tap Generate. Open a website or refresh an existing tab. Drag the sticker or tap it to resize or stop.">刷新本页，选好样式点「生成」。打开其他网站或刷新已有标签页，拖动贴纸到字幕上。轻点贴纸可缩放、切换纯黑或关闭。</li>
+</ol>
+<p data-en="Use the website inside Safari. Extensions cannot cover a native app or system full-screen video. The script shares only sticker settings across permitted pages.">请在 Safari 网页内播放。脚本无法覆盖其他 App 或系统全屏视频。脚本仅在授权页面间同步贴纸设置。</p>
+<a href="https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk" data-en="Android system overlay · APK">安卓系统悬浮窗 · 下载 APK</a>
+</details>
+<video id="floatVideo" src="black-bar.mp4" preload="auto" muted loop playsinline webkit-playsinline aria-hidden="true"></video>
+</div>
+<details id="install"><summary data-en="iPhone &amp; iPad · Add to Home Screen">iPhone / iPad · 添加到主屏幕</summary>
+<p data-en="Open this page in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Open in Safari to use extensions.">在 Safari 打开本页，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请开启，再点「添加」。要用扩展，请直接在 Safari 里打开。</p></details>
 <article>
 <div>
 <div id="player">
 <div id="stage">
 <div id="sky"></div>
 <video id="video" playsinline webkit-playsinline disablepictureinpicture preload="metadata" hidden></video>
-<div id="glass" aria-label="可拖动的字幕遮挡条" data-aria-en="Draggable sticker"></div>
+<div id="glass" aria-label="可拖动的贴纸" data-aria-en="Draggable sticker"></div>
 </div>
 <div class="controls">
 <button id="play" hidden>播放</button><input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度" data-aria-en="Seek" hidden>
 <span id="time" hidden>0:00</span>
-<button id="hide">隐藏遮挡</button><button id="wide">放大画面</button>
+<button id="hide">隐藏贴纸</button>
+<button id="choose" data-en="Photo or video">照片或视频</button>
+<input type="file" id="file" accept="image/*,video/*,.mp4,.mov,.m4v,.webm">
+<button id="clearMedia" hidden data-en="Remove">移除背景</button>
+<button id="wide" data-en="Edit">返回编辑</button>
 </div>
 </div>
 <div id="demos" aria-label="预览场景" data-aria-en="Sample scenes"></div>
-<p id="info" role="status">拖动毛玻璃条调整位置。打开本地视频即可使用。</p>
+<p id="info" role="status">拖动预览中的贴纸调整位置。</p>
 </div>
 <section>
-<div class="row"><h2 data-en="Sticker style">遮挡样式</h2><button class="link" id="reset" data-en="Reset">恢复默认</button></div>
+<div class="row"><h2 data-en="Sticker style">贴纸样式</h2><button class="link" id="reset" data-en="Reset">恢复默认</button></div>
 <div class="tabs"><button data-kind="glass" data-en="Glass">毛玻璃</button><button data-kind="solid" data-en="Solid">纯色</button><button data-kind="image" data-en="Image">图片</button></div>
 <div class="row" id="imageBox" hidden><button id="selectImg" data-en="Choose image">选择图片</button><input type="file" id="pic" accept="image/*"><span class="muted" data-en="This session only">仅本次使用</span></div>
 <div class="row" id="directionRow"><label for="flow" data-en="Blur direction">渐变方向</label><select id="flow"><option data-en="Uniform blur">均匀模糊</option><option data-en="Blur to the right">左透明 → 右模糊</option><option data-en="Blur to the left">左模糊 ← 右透明</option><option data-en="Blur downward">上透明 ↓ 下模糊</option><option data-en="Blur upward">上模糊 ↑ 下透明</option></select></div>
 <div id="sliders"></div>
 <div class="row"><span id="tone">玻璃色调</span><input type="color" id="tint" aria-label="自定义底色" data-aria-en="Custom color"></div>
-<div id="palette" aria-label="预设颜色" data-aria-en="Preset colors"></div><footer class="row"><button id="center" data-en="Bottom center">底部居中</button><button id="show">隐藏遮挡</button></footer>
+<div id="palette" aria-label="预设颜色" data-aria-en="Preset colors"></div><footer class="row"><button id="center" data-en="Bottom center">底部居中</button><button id="show">隐藏贴纸</button></footer>
 </section>
 </article>
-<details><summary data-en="How to use Sticker and install it">添加到主屏幕与使用说明</summary>
-<p data-en="In Safari, tap Share and choose Add to Home Screen. On Android, open the browser menu to install Sticker or add a shortcut.">在 Safari 中打开已发布的网页，点分享，选择“添加到主屏幕”。安卓浏览器也可从菜单安装或添加快捷方式。</p>
-<p data-en="Choose a video from your device. Tap Expand, then tap the video to hide or show the controls. Stickers stay inside this player and cannot cover other apps, system full-screen video, or picture-in-picture.">选择手机或平板上的视频。放大画面后轻点视频可收起或显示控制栏。遮挡只在本页生效，切换到其他应用、系统全屏或画中画时不会跟随。</p>
+<details><summary data-en="How to use Sticker and Android download">使用说明与安卓下载</summary>
+<p><a style="color:var(--lilac)" id="androidApp" href="https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk" data-en="Overlay other apps on Android · Download APK">安卓跨应用悬浮 · 下载 APK</a></p>
+<p data-en="Pick a style and tap Generate. Drag your sticker into place or tap Edit to make changes. You can also use a photo, screenshot, or video as the background.">选好样式后点「生成」，拖动贴纸即可使用。点「返回编辑」继续调整。你也可以选照片、截图或视频做背景。</p>
+<p data-en="This page mode stays here. Use Across websites to switch tabs or install the Android app for system overlays.">「当前页面」只在本页显示。切换网站请用「跨网站悬浮」。安卓也可安装 APK 跨应用悬浮。</p>
 <p data-en="Videos and pictures stay on your device. The player remembers the position and style of your sticker. Choose your media again when you reopen the page.">视频和图片只在本机读取。会记住遮挡条的位置和外观，重新打开时需要再次选择媒体文件。</p>
 </details>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body></html>

@@ -6,7 +6,9 @@
 
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。
 
-[在线试用](https://yu2132581-maker.github.io/Sticker/?lang=zh) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=6) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Android-beta3.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+
+[直接在浏览器生成贴纸](https://yu2132581-maker.github.io/Sticker/?lang=zh)
 
 ## 今天谁来盯着你学习？
 
@@ -74,20 +76,29 @@
 
 ## 在你的设备上使用
 
-### iPhone、iPad 和电脑浏览器
+### iPhone 和 iPad
 
-[打开网页播放器](https://yu2132581-maker.github.io/Sticker/?lang=zh) · [下载单文件版](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker-Web.html)
+[在 Safari 中打开 Sticker](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=6)
 
-在 Safari 里打开网页版，点「分享」→「添加到主屏幕」。选好本地视频后，点「放大画面」就能保留贴纸。
+**想在 B 站等网页挡字幕，换站后继续用？**
 
-网页支持图片、纯色和四向渐变。贴纸只在播放器内显示，无法覆盖其他 App、系统全屏或画中画。
+1. 安装 [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)，打开一次。在 Safari 扩展里启用它，允许访问 Sticker 和要看视频的网站。
+2. 用 Safari [打开 Sticker 脚本](https://yu2132581-maker.github.io/Sticker/Sticker.user.js)。从页面菜单进入 Userscripts，点「安装」。
+3. 刷新 Sticker，选「跨网站悬浮」，设置纯色或均匀毛玻璃，点「生成」。
+4. 切到获准的网站，在网页内播放视频。已有标签页可刷新一次。把贴纸拖到字幕上，轻点可缩放、切换纯黑或关闭。
+
+换站后会沿用上次的位置。请在 Safari 里使用扩展。它无法盖住 B 站客户端或系统全屏播放器。
+
+**不装扩展**时，点「生成」会尝试打开画中画黑条。位置由系统控制，播放另一个视频时可能中断。
+
+**只在本页使用**时，选「当前页面」再点「生成」，无需视频。可以用复习资料截图作背景。在 Safari 里点「分享」→「添加到主屏幕」即可保存网页入口。
 
 <details>
 <summary>查看平板界面和离线用法</summary>
 
 <p><a href="preview/tablet.png"><img src="preview/tablet.png" alt="平板上的 Sticker 网页播放器" width="100%"></a></p>
 
-视频和图片都在本机读取。网页缓存完成后可以离线重开，重新打开时需要再选一次媒体文件。单文件版适用于支持本地网页脚本的浏览器。
+视频和图片都在本机读取。网页缓存完成后可以离线重开，重新打开时需要再选一次媒体文件。电脑和安卓浏览器也可以直接使用网页版。
 
 **同一帧画面，雾化前后**
 
@@ -155,6 +166,6 @@ Sticker 只在本机内存中处理贴纸下方的屏幕像素，不保存或上
 
 Windows 已测试圆角、渐变、显隐、图片切换和设置保存。程序未做代码签名。
 
-安卓 APK 已通过签名校验。网页版已在 Chromium 中按手机、平板尺寸测试。安卓和 iOS 仍待真机验证。
+安卓 APK 已通过签名校验。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
 
 [全部下载](https://github.com/yu2132581-maker/Sticker/releases/tag/v1.0.0-beta.3) · [构建与发布](PUBLISH.md) · [分享你的玩法](https://github.com/yu2132581-maker/Sticker/issues)
