@@ -51,41 +51,61 @@
 
 ## 毛玻璃效果
 
-在 Windows 或网页版选择「毛玻璃」。把模糊强度调到零，画面就会恢复清晰。再往右拖，看看同一句字幕怎样慢慢消失。
+**阿尔忒弥斯二号 · 绕月**
 
-**完全透明**
+顺着地球的弧线，云层渐渐融入玻璃。
 
-<p><a href="preview/frost/clear.jpg"><img src="preview/frost/clear.jpg" alt="完全透明时，整行字幕清晰可见" width="100%"></a></p>
+点开海报，查看未加毛玻璃的底图。
 
-**从左到右逐渐模糊**
+**地落** · 银蓝玻璃，向右逐渐模糊
 
-<p><a href="preview/frost/gradient.jpg"><img src="preview/frost/gradient.jpg" alt="左侧能看清字，越往右越模糊" width="100%"></a></p>
+<p><a href="preview/frost/clear/earthset.jpg"><img src="preview/frost/earthset.jpg" alt="地球正沉入月平线，横向玻璃左端的云层依然清晰，右端的地球边缘逐渐化开。" width="100%"></a></p>
 
-**均匀模糊**
+**日全食** · 暖灰玻璃，向下逐渐模糊
 
-<p><a href="preview/frost/uniform.jpg"><img src="preview/frost/uniform.jpg" alt="整行字幕都被均匀模糊的毛玻璃覆盖" width="100%"></a></p>
+<p><a href="preview/frost/clear/eclipse.jpg"><img src="preview/frost/eclipse.jpg" alt="日全食时，月球左侧的光晕透过竖向的圆角玻璃，越往下越柔和。" width="100%"></a></p>
 
-### 换个颜色，换个方向
+**月缘** · 圆形玻璃，均匀模糊
 
-从 12 种预设色里挑一种，或自定义颜色。在「渐变方向」里选择哪一端保持清晰。
+<p><a href="preview/frost/clear/luna.jpg"><img src="preview/frost/luna.jpg" alt="一片圆形毛玻璃横跨月缘，圆内的陨石坑变得模糊，圆外的纹理依然清晰。" width="100%"></a></p>
 
-**日落山景** · 蜜桃橙，向右逐渐模糊
+**蓝调时刻** · 靛蓝玻璃，向上逐渐模糊
 
-<p><a href="preview/frost/sunset.jpg"><img src="preview/frost/sunset.jpg" alt="日落山景上的蜜桃橙贴纸，左侧透明，右侧模糊" width="100%"></a></p>
+<p><a href="preview/frost/clear/blue-hour.jpg"><img src="preview/frost/blue-hour.jpg" alt="靛蓝色玻璃覆盖月弧，底部的环形山清晰可见，越往上越模糊。" width="100%"></a></p>
 
-**城市夜景** · 薄荷绿，向左逐渐模糊
+**绕月** · 青灰玻璃，向左逐渐模糊
 
-<p><a href="preview/frost/city.jpg"><img src="preview/frost/city.jpg" alt="城市夜景上的薄荷绿贴纸，左侧模糊，右侧透明" width="100%"></a></p>
+<p><a href="preview/frost/clear/orbit.jpg"><img src="preview/frost/orbit.jpg" alt="地球从月面后露出一角，横向玻璃里的陨石坑由右向左逐渐模糊。" width="100%"></a></p>
 
-**极光** · 靛蓝，向下逐渐模糊
+[打开 Sticker，自己试一试](https://yu2132581-maker.github.io/Sticker/?lang=zh)
 
-<p><a href="preview/frost/aurora.jpg"><img src="preview/frost/aurora.jpg" alt="极光下的靛蓝贴纸，上方透明，下方模糊" width="100%"></a></p>
+保存喜欢的海报底图，在网页版点「照片或视频」导入，再选「毛玻璃」。从 12 种预设色里挑一种，或自己调色。选好「渐变方向」，把「雾化」从零慢慢往右拖。
 
-**蓝色光带** · 樱花粉，向上逐渐模糊
+<details>
+<summary>同一句字幕，透明、渐变和均匀模糊有什么区别？</summary>
 
-<p><a href="preview/frost/beam.jpg"><img src="preview/frost/beam.jpg" alt="蓝色光带上的樱花粉贴纸，上方模糊，下方透明" width="100%"></a></p>
+完全透明 · 0 px
 
-[打开网页版，亲手调一调](https://yu2132581-maker.github.io/Sticker/?lang=zh)
+<p><a href="preview/frost/sub-zh-clear.jpg"><img src="preview/frost/sub-zh-clear.jpg" alt="字幕清晰可见，写着「地球慢慢沉到月平线下。」" width="100%"></a></p>
+
+向右逐渐模糊 · 28 px
+
+<p><a href="preview/frost/sub-zh-gradient.jpg"><img src="preview/frost/sub-zh-gradient.jpg" alt="字幕开头的「地球」仍能辨认，后面的字向右逐渐模糊。" width="100%"></a></p>
+
+均匀模糊 · 21 px
+
+<p><a href="preview/frost/sub-zh-blur.jpg"><img src="preview/frost/sub-zh-blur.jpg" alt="均匀的毛玻璃覆盖了整行字幕。" width="100%"></a></p>
+
+</details>
+
+<details>
+<summary>摄影来源与制作说明</summary>
+
+原始摄影来自 NASA 的[阿尔忒弥斯二号绕月任务](https://www.nasa.gov/gallery/lunar-flyby/)。海报经过裁切和调色，加入了银白文字、轨道线与胶片颗粒。前五张用 Sticker 网页版渲染，Windows 一节的两张用 Windows 版的模糊和边缘高光代码离线渲染。
+
+[地落](https://www.nasa.gov/image-detail/art002e009288/) · [日全食](https://www.nasa.gov/image-detail/amf-art002e009301/) · [月缘](https://www.nasa.gov/image-detail/amf-art002e010208/) · [蓝调时刻](https://www.nasa.gov/image-detail/amf-art002e012632/) · [绕月](https://www.nasa.gov/image-detail/amf-art002e009289/) · [初光](https://www.nasa.gov/image-detail/amf-art002e009299/) · [月影](https://www.nasa.gov/image-detail/amf-art002e009298/)
+
+</details>
 
 ## 在你的设备上使用
 
@@ -133,15 +153,9 @@
 <details>
 <summary>查看平板界面和离线用法</summary>
 
-<p><a href="preview/tablet.png"><img src="preview/tablet.png" alt="平板上的 Sticker 网页播放器" width="100%"></a></p>
+<p><a href="preview/frost/tablet-zh.jpg"><img src="preview/frost/tablet-zh.jpg" alt="平板网页版的左侧预览地落海报，右侧调节毛玻璃的方向、颜色与圆角。" width="100%"></a></p>
 
 视频和图片都在本机读取。网页缓存完成后可以离线重开，重新打开时需要再选一次媒体文件。电脑和安卓浏览器也可以直接使用网页版。
-
-**同一帧画面，雾化前后**
-
-<p><a href="preview/frost/original.jpg"><img src="preview/frost/original.jpg" alt="网页播放器中雾化为零的字幕原图" width="100%"></a></p>
-
-<p><a href="preview/frost/blurred.jpg"><img src="preview/frost/blurred.jpg" alt="网页播放器中雾化为 21 像素的字幕效果" width="100%"></a></p>
 
 </details>
 
@@ -184,13 +198,13 @@
 - `Ctrl + Alt + 方向键`　调整宽高
 - `Esc`　退出程序
 
-<p><a href="preview/frost/windows-beam.png"><img src="preview/frost/windows-beam.png" alt="蓝色光带" width="100%"></a></p>
+**初光** · 银灰玻璃，向右逐渐模糊
 
-<p><a href="preview/frost/windows-sunset.png"><img src="preview/frost/windows-sunset.png" alt="日落山景" width="100%"></a></p>
+<p><a href="preview/frost/clear/first-light.jpg"><img src="preview/frost/first-light.jpg" alt="太阳从月球边缘露出，透过横向玻璃的光向右逐渐晕开。" width="100%"></a></p>
 
-<p><a href="preview/frost/windows-aurora.png"><img src="preview/frost/windows-aurora.png" alt="极光" width="100%"></a></p>
+**月影** · 薄荷绿玻璃，向上逐渐模糊
 
-<p><a href="preview/frost/windows-city.png"><img src="preview/frost/windows-city.png" alt="城市夜景" width="100%"></a></p>
+<p><a href="preview/frost/clear/shadow.jpg"><img src="preview/frost/shadow.jpg" alt="竖向薄荷绿玻璃横跨逆光的月缘，月面从下向上渐渐融入光晕。" width="100%"></a></p>
 
 设置保存在 `%LOCALAPPDATA%\SubtitleMaskCN\settings.xml`。
 

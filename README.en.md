@@ -47,41 +47,61 @@ Studying for finals? Put a pair of eyes in the corner of your screen. Every time
 
 ## Frosted glass
 
-Choose **Glass** on the web or 毛玻璃 on Windows. Set the blur to zero, then slide it up to see the same line of subtitles fade away.
+**Artemis II · Lunar flyby**
 
-**Fully clear**
+Follow Earth’s curve to the right and watch the clouds dissolve into the glass.
 
-<p><a href="preview/frost/clear.jpg"><img src="preview/frost/clear.jpg" alt="The full line of subtitles is visible." width="100%"></a></p>
+Tap any poster to see it without the glass.
 
-**Gradual blur from left to right**
+**Earthset** · Silver blue, blurring to the right
 
-<p><a href="preview/frost/gradient.jpg"><img src="preview/frost/gradient.jpg" alt="The first few characters are clear and the rest fade into the background." width="100%"></a></p>
+<p><a href="preview/frost/clear/earthset.jpg"><img src="preview/frost/earthset.jpg" alt="Earth sinks behind the Moon. Clouds stay sharp at the left edge of the glass and soften toward the right." width="100%"></a></p>
 
-**Uniform blur**
+**Eclipse** · Warm gray, blurring downward
 
-<p><a href="preview/frost/uniform.jpg"><img src="preview/frost/uniform.jpg" alt="The blur covers the entire line of subtitles." width="100%"></a></p>
+<p><a href="preview/frost/clear/eclipse.jpg"><img src="preview/frost/eclipse.jpg" alt="A tall rounded pane softens the halo on the left of the eclipsed Sun, with the strongest blur at the bottom." width="100%"></a></p>
 
-### Pick a tint and direction
+**Luna** · A circular sticker with uniform blur
 
-Choose one of 12 presets or mix your own color. Use **Blur direction** to decide which edge stays clear.
+<p><a href="preview/frost/clear/luna.jpg"><img src="preview/frost/luna.jpg" alt="A frosted circle straddles the edge of the Moon. Craters stay sharp outside the circle." width="100%"></a></p>
 
-**Sunset** · Peach, blurring to the right
+**Blue Hour** · Indigo, blurring upward
 
-<p><a href="preview/frost/sunset.jpg"><img src="preview/frost/sunset.jpg" alt="A peach sticker over mountains at sunset, clear on the left and blurred on the right." width="100%"></a></p>
+<p><a href="preview/frost/clear/blue-hour.jpg"><img src="preview/frost/blue-hour.jpg" alt="An indigo pane softens the top of the lunar arc, leaving the craters below in focus." width="100%"></a></p>
 
-**City lights** · Mint, blurring to the left
+**Orbit** · Blue gray, blurring to the left
 
-<p><a href="preview/frost/city.jpg"><img src="preview/frost/city.jpg" alt="A mint sticker over the skyline, clear on the right and blurred on the left." width="100%"></a></p>
+<p><a href="preview/frost/clear/orbit.jpg"><img src="preview/frost/orbit.jpg" alt="Earth peeks above a sloping lunar horizon. Craters fade from right to left across the glass." width="100%"></a></p>
 
-**Aurora** · Indigo, blurring downward
+[Try it in Sticker](https://yu2132581-maker.github.io/Sticker/?lang=en)
 
-<p><a href="preview/frost/aurora.jpg"><img src="preview/frost/aurora.jpg" alt="An indigo sticker over the northern lights, clear at the top and blurred at the bottom." width="100%"></a></p>
+Save a clear poster, open it with **Photo or video**, then choose **Glass**. Pick one of 12 tints or mix your own. Choose **Blur direction** and move **Blur** from zero until the details soften.
 
-**Blue beam** · Pink, blurring upward
+<details>
+<summary>What happens to a line of subtitles?</summary>
 
-<p><a href="preview/frost/beam.jpg"><img src="preview/frost/beam.jpg" alt="A pink sticker across a blue beam, clear at the bottom and blurred at the top." width="100%"></a></p>
+Clear · 0 px
 
-[Try these scenes in the web player](https://yu2132581-maker.github.io/Sticker/?lang=en)
+<p><a href="preview/frost/sub-en-clear.jpg"><img src="preview/frost/sub-en-clear.jpg" alt="The subtitle reads “Earth slips below the lunar horizon.”" width="100%"></a></p>
+
+Blur to the right · 28 px
+
+<p><a href="preview/frost/sub-en-gradient.jpg"><img src="preview/frost/sub-en-gradient.jpg" alt="The beginning of the sentence is clear. The rest fades into the glass." width="100%"></a></p>
+
+Uniform blur · 21 px
+
+<p><a href="preview/frost/sub-en-blur.jpg"><img src="preview/frost/sub-en-blur.jpg" alt="Uniform blur covers the entire sentence." width="100%"></a></p>
+
+</details>
+
+<details>
+<summary>Photo credits and rendering notes</summary>
+
+Original photography by NASA during the [Artemis II lunar flyby](https://www.nasa.gov/gallery/lunar-flyby/). We cropped and color graded the photos, then added typography, orbital lines and film grain. The first five posters use Sticker’s web app. The two in the Windows section use the Windows blur and edge effects rendered offline.
+
+[Earthset](https://www.nasa.gov/image-detail/art002e009288/) · [Eclipse](https://www.nasa.gov/image-detail/amf-art002e009301/) · [Luna](https://www.nasa.gov/image-detail/amf-art002e010208/) · [Blue Hour](https://www.nasa.gov/image-detail/amf-art002e012632/) · [Orbit](https://www.nasa.gov/image-detail/amf-art002e009289/) · [First Light](https://www.nasa.gov/image-detail/amf-art002e009299/) · [Shadow](https://www.nasa.gov/image-detail/amf-art002e009298/)
+
+</details>
 
 ## Use Sticker on your device
 
@@ -129,15 +149,9 @@ For pictures, confirm before saving a cropped copy in local extension storage. S
 <details>
 <summary>Tablet preview and offline use</summary>
 
-<p><a href="preview/tablet-en.png"><img src="preview/tablet-en.png" alt="English web player on a tablet" width="100%"></a></p>
+<p><a href="preview/frost/tablet-en.jpg"><img src="preview/frost/tablet-en.jpg" alt="The iPad web layout with Earthset in the preview and the glass controls on the right." width="100%"></a></p>
 
 Videos and pictures stay on your device. Once the page is cached, you can reopen it offline and select your media again. You can also use the web app in desktop and Android browsers.
-
-**The same frame before and after blur**
-
-<p><a href="preview/frost/original.jpg"><img src="preview/frost/original.jpg" alt="Web player with blur set to zero." width="100%"></a></p>
-
-<p><a href="preview/frost/blurred.jpg"><img src="preview/frost/blurred.jpg" alt="Web player with blur set to 21 pixels." width="100%"></a></p>
 
 </details>
 
@@ -178,13 +192,13 @@ Quit any older version and run the file. The sticker floats above other windows.
 - `Ctrl + Alt + Arrow keys` adjusts the width and height.
 - `Esc` quits Sticker.
 
-<p><a href="preview/frost/windows-beam.png"><img src="preview/frost/windows-beam.png" alt="Blue beam" width="100%"></a></p>
+**First Light** · Silver gray, blurring to the right
 
-<p><a href="preview/frost/windows-sunset.png"><img src="preview/frost/windows-sunset.png" alt="Sunset" width="100%"></a></p>
+<p><a href="preview/frost/clear/first-light.jpg"><img src="preview/frost/first-light.jpg" alt="Sunlight emerges from behind the Moon and spreads into a soft glow toward the right." width="100%"></a></p>
 
-<p><a href="preview/frost/windows-aurora.png"><img src="preview/frost/windows-aurora.png" alt="Aurora" width="100%"></a></p>
+**Shadow** · Mint green, blurring upward
 
-<p><a href="preview/frost/windows-city.png"><img src="preview/frost/windows-city.png" alt="City lights" width="100%"></a></p>
+<p><a href="preview/frost/clear/shadow.jpg"><img src="preview/frost/shadow.jpg" alt="A vertical mint pane crosses the backlit Moon. The lunar edge softens toward the top." width="100%"></a></p>
 
 Settings are stored in `%LOCALAPPDATA%\SubtitleMaskCN\settings.xml`.
 
