@@ -17,7 +17,12 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
     Window win;
     WindowManager wm;
     SharedPreferences p;
-    View surface;
+    ImageView surface;
+    long loadedPicture=-1;
+    boolean sizing;
+    float initialSpan;
+    int originalWidth,originalHeight;
+    float span(MotionEvent e){return (float)Math.hypot(e.getX(1)-e.getX(0),e.getY(1)-e.getY(0));}
     int sw,sh,bw,bh,left,top,fromX,fromY;
     float downX,downY;
     boolean moving,wide;
@@ -67,7 +72,14 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
             win.setAttributes(attrs);
         }
         win.setGravity(Gravity.LEFT|Gravity.TOP);win.setWindowAnimations(0);
-        surface=new View(ui);
+        surface=new ImageView(ui);
+        surface.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        surface.setClipToOutline(true);
+        surface.setOutlineProvider(new ViewOutlineProvider(){
+            public void getOutline(View v,Outline outline){
+                outline.setRoundRect(0,0,v.getWidth(),v.getHeight(),Math.min(Math.min(v.getWidth(),v.getHeight())/2,dp(p.getInt("radius",23))));
+            }
+        });
         bar.setContentView(surface,new ViewGroup.LayoutParams(-1,-1));bar.setCancelable(false);
         win.getDecorView().setPadding(0,0,0,0);
         final GestureDetector detector=new GestureDetector(ui,new GestureDetector.SimpleOnGestureListener(){
@@ -79,7 +91,29 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
         });
         surface.setOnTouchListener((v,e)->{
             detector.onTouchEvent(e);
-            switch(e.getActionMasked()){
+            int action=e.getActionMasked();
+            if(action==MotionEvent.ACTION_DOWN)sizing=false;
+            if(action==MotionEvent.ACTION_POINTER_DOWN&&e.getPointerCount()==2){
+                sizing=moving=true;initialSpan=Math.max(1,span(e));originalWidth=bw;originalHeight=bh;
+            }
+            if(sizing){
+                if(action==MotionEvent.ACTION_MOVE&&e.getPointerCount()==2){
+                    float factor=span(e)/initialSpan;
+                    int cx=left+bw/2,cy=top+bh/2;
+                    bw=Math.min(sw,Math.max(Math.max(dp(52),sw/10),Math.round(originalWidth*factor)));
+                    bh=Math.min(Math.min(sh,dp(480)),Math.max(dp(12),Math.round(originalHeight*factor)));
+                    place(cx-bw/2,cy-bh/2);
+                }
+                if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_CANCEL){
+                    sizing=moving=false;
+                    p.edit().putInt("width",Math.max(10,Math.round(100f*bw/sw)))
+                        .putInt("height",Math.round(bh/getResources().getDisplayMetrics().density))
+                        .putFloat(wide?"wideX":"x",left/(float)Math.max(1,sw-bw))
+                        .putFloat(wide?"wideY":"y",top/(float)Math.max(1,sh-bh)).apply();
+                }
+                return true;
+            }
+            switch(action){
                 case MotionEvent.ACTION_DOWN:
                     downX=e.getRawX();downY=e.getRawY();fromX=left;fromY=top;moving=false;break;
                 case MotionEvent.ACTION_MOVE:
@@ -120,17 +154,27 @@ public class MaskService extends Service implements SharedPreferences.OnSharedPr
         place(Math.round((sw-bw)*p.getFloat(wide?"wideX":"x",.5f)),
               Math.round((sh-bh)*p.getFloat(wide?"wideY":"y",wide?.88f:.86f)));
         int kind=p.getInt("kind",0);
-        boolean blur=kind!=2&&Build.VERSION.SDK_INT>=31&&wm.isCrossWindowBlurEnabled();
+        boolean blur=kind<2&&Build.VERSION.SDK_INT>=31&&wm.isCrossWindowBlurEnabled();
         int strength=p.getInt("blur",kind==0?38:88);
         float weight=kind==2?1f:Math.min(1f,strength/25f);
         int a=blur?Math.round(p.getInt("tint",38)*2.55f*weight):255;
         int color=p.getInt("color",0xff191f34);
         GradientDrawable layer=new GradientDrawable();
-        layer.setColor(kind==2?Color.BLACK:Color.argb(a,Color.red(color),Color.green(color),Color.blue(color)));
+        if(kind==3){
+            long version=p.getLong("pictureVersion",0);
+            if(loadedPicture!=version){
+                surface.setImageBitmap(BitmapFactory.decodeFile(StickerPicture.file(this).getPath()));
+                loadedPicture=version;
+            }
+        }else if(loadedPicture!=-1){surface.setImageDrawable(null);loadedPicture=-1;}
+        surface.invalidateOutline();
+        WindowManager.LayoutParams params=win.getAttributes();
+        params.alpha=p.getInt("opacity",100)/100f;win.setAttributes(params);
+        layer.setColor(kind==3&&surface.getDrawable()!=null?Color.TRANSPARENT:kind==2?p.getInt("solid",Color.BLACK):Color.argb(a,Color.red(color),Color.green(color),Color.blue(color)));
         layer.setCornerRadius(Math.min(Math.min(bw,bh)/2,dp(p.getInt("radius",23))));
-        if(kind!=2)layer.setStroke(Math.max(1,dp(1)),Color.argb(Math.round(p.getInt("shine",52)*2*weight),225,236,255));
+        if(kind<2)layer.setStroke(Math.max(1,dp(1)),Color.argb(Math.round(p.getInt("shine",52)*2*weight),225,236,255));
         win.setBackgroundDrawable(layer);
-        win.getDecorView().setClipToOutline(true);
+        win.getDecorView().setClipToOutline(kind!=3);
         if(Build.VERSION.SDK_INT>=31)win.setBackgroundBlurRadius(blur?dp(Math.round(strength*.48f)):0);
     }
     public void onSharedPreferenceChanged(SharedPreferences prefs,String key){apply();}

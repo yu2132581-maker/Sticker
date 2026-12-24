@@ -95,70 +95,73 @@ header .upload{margin-left:0}
  :lang(en) .controls button{padding:0 3px;font-size:12px}
  :lang(en) .line{grid-template-columns:74px minmax(50px,1fr) 42px;gap:6px}
 }
-#mode{margin:0 0 8px}
-#mode button{min-height:36px}
 #scopeTip{line-height:1.6;color:#c9d0eb}
 #webHelp{margin:4px 0 14px}
 #webHelp a{color:#c1baff;text-underline-offset:3px}
 #webHelp li{padding:3px 0;font-size:14px;line-height:1.6}
 #webHelp ol{padding-left:22px;margin:3px 0 12px}
 #stopWeb{margin:10px 0;min-height:36px;font-size:14px}
-#floatVideo{position:fixed;left:0;top:0;pointer-events:none;width:2px;height:1px;opacity:.01}
 #install{margin-bottom:6px}
-body.full #webMode,body.appMode article,body.appMode main>details:last-child{display:none}
-body.appMode main{max-width:650px}
-body.appMode #scopeTip{font-size:15px;margin:16px 0;color:#e4e8fc}
-#appCard{padding:0;overflow:hidden;border-radius:20px;background:#161d30;border:1px solid var(--line)}
-#appCard .copy{padding:20px}
-#appCard p{font-size:14px;line-height:1.7;color:#bdc7df;margin-top:9px}
-#appCard h2{font-size:18px}
-#appDemo{aspect-ratio:16/8;position:relative;background:#0f1740 url(scenes/sunset.jpg) center/cover;overflow:hidden}
-#appDemo span{position:absolute;left:14px;top:12px;color:white;background:#10132699;border-radius:16px;font-size:12px;padding:4px 10px}
-body.appMode #floatVideo{display:block;position:absolute;left:auto;right:4%;bottom:8%;top:auto;width:53%;height:auto;aspect-ratio:3/1;border-radius:12px;background:black;opacity:1;box-shadow:0 3px 14px #0005;pointer-events:auto}
-body.appMode.android #floatVideo{display:none}
-body.appMode.android #appDemo:after{content:"";position:absolute;bottom:12%;left:10%;width:80%;height:19%;background:#0b1020bd;border-radius:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-body.appMode #floatVideo[controls]{width:92%;height:72%;bottom:4%}
-body.appMode #install{margin-top:18px}
-body.appMode #webHelp{display:none}
-body.appMode #stopWeb{margin:0 0 16px}
-body.appMode .copy .limit{color:#aeb8d5;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
-#apkLink{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:12px;margin-top:14px}
-
+body.full #webMode,body.full main>details{display:none}
+#webMode{margin:0 0 14px}
+#scopeTip{font-size:13px}
+#moreActions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+#moreActions>*{font-size:13px;color:#bcb7ff;margin:2px 0 0;padding:0;min-height:32px}
+#apkLink{text-underline-offset:4px;display:inline-flex;align-items:center}
+#webHelp{margin:8px 0}
+#webHelp summary{min-height:30px}
+#sheet{position:fixed;inset:0;z-index:99;background:#101528;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#sheet canvas{display:block;width:100%;height:100%}
+body.sheet{overflow:hidden}
+body.sheet main{display:none}
+#sheetArt{background:#101528}
+#sheet{cursor:move}
+#scopeTip{white-space:pre-line}
+#usage{scroll-margin-top:70px}
+#phoneGuide{scroll-margin-top:70px}
+#artVideo{width:1px;height:1px;position:fixed;left:0;top:0;pointer-events:none;opacity:.01}
+#renderHint{padding:10px 12px;border-left:2px solid #92d5c4;background:#141e32;color:#d4e5ee;font-size:13px;line-height:1.65}
+#appleFloat[disabled]{opacity:.65}
+#geometry{border-top:1px solid var(--line);padding-top:6px}
+#expand{color:#c6c2ff}
+body.full #expand{display:none}
+#positions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0 10px}
+#positions button{min-height:34px;border-radius:9px;font-size:13px}
+#positions [aria-pressed=true]{background:#393d6a;color:white}
+#geometry summary{font-size:14px;font-weight:600}
+#geometry{margin:8px 0 10px}
+#geometry .line{grid-template-columns:72px minmax(50px,1fr) 50px}
+#webHelp ol{margin-top:10px}
+#install{margin:14px 0 0}
+#info{padding:8px 2px 12px}
+@media(max-width:849px){header{position:sticky;top:0;background:#0b1020f5;z-index:5;padding:6px 0;margin-bottom:6px}main{padding-top:max(6px,env(safe-area-inset-top))}}
 </style></head>
 <body>
 <main>
 <header><img src="icon.png" alt=""><h1>Sticker</h1><button id="language" class="link" lang="en">English</button><button class="upload" id="generate" data-en="Generate">生成</button></header>
 <div id="webMode">
-<div id="mode" class="tabs"><button id="apps" data-en="Apps" aria-pressed="false">跨 App</button><button id="across" data-en="Websites" aria-pressed="true">跨网站</button><button id="inside" data-en="This page" aria-pressed="false">当前页面</button></div>
 <p id="scopeTip" role="status"></p>
-<button id="stopWeb" hidden data-en="Stop floating">关闭悬浮</button>
-<details id="webHelp"><summary data-en="Free placement on Safari websites">Safari 跨网站自由拖动 · 一次设置</summary>
+<div id="moreActions">
+<button class="link" id="appleFloat" hidden data-en="Try floating over apps">试用跨 App 悬浮</button>
+<button class="link" id="phoneHelp" hidden data-en="Limits">使用限制</button>
+<button class="link" id="padHelp" hidden data-en="How to keep the window on top">怎样让窗口置顶？</button>
+<button class="link" id="stopWeb" hidden data-en="Stop floating">关闭悬浮</button>
+<a id="apkLink" hidden href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk" data-en="Get Sticker for Android · 0.8 MB">安卓安装包直下 · 0.8 MB</a>
+<button class="link" id="useWeb" hidden data-en="Apply to websites">应用到网页</button>
+</div>
+<div id="renderHint" role="status" hidden></div>
+<video id="artVideo" muted loop playsinline webkit-playsinline aria-label="自定义贴纸" data-aria-en="Custom sticker" disableRemotePlayback></video>
+<details id="webHelp"><summary data-en="Set up website stickers">首次使用 · 设置跨站贴纸</summary>
+<p id="desktopHelp" hidden data-en="Install the Sticker script through your userscript manager and reload this page.">用浏览器的用户脚本管理器安装 Sticker 脚本，然后刷新此页。</p>
 <ol>
-<li><a href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener" data-en="Install Userscripts">安装 Userscripts</a><span data-en=" and open the app once.">，安装后打开一次。</span></li>
-<li data-en="Enable Userscripts in Safari extensions. Allow this Sticker page and the sites you want to use.">在 Safari 扩展里启用 Userscripts，允许访问 Sticker 和你想使用的网站。</li>
-<li><a href="./Sticker.user.js" target="_blank" rel="noopener" data-en="Open the Sticker script">打开 Sticker 脚本</a><span data-en=" in Safari. In the page menu, open Userscripts and tap Install.">，在 Safari 的页面菜单中点 Userscripts，选择「安装」。</span></li>
-<li data-en="Reload this page, choose a style and tap Generate. Open a website or refresh an existing tab. Drag the sticker or tap it to resize or stop.">刷新本页，选好样式点「生成」。打开其他网站或刷新已有标签页，拖动贴纸到字幕上。轻点贴纸可缩放、切换纯黑或关闭。</li>
+<li class="safari"><a href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener" data-en="Install Userscripts">安装 Userscripts</a><span data-en=" and open the app once.">，安装后打开一次。</span></li>
+<li class="safari" data-en="Enable Userscripts in Safari extensions. Allow this Sticker page and the sites you want to use.">在 Safari 扩展里启用 Userscripts，允许访问 Sticker 和你想使用的网站。</li>
+<li><a href="./Sticker.user.js" target="_blank" rel="noopener" data-en="Open the Sticker script">打开 Sticker 脚本</a><span class="safari" data-en=" in Safari. In the page menu, open Userscripts and tap Install.">，在 Safari 的页面菜单中点 Userscripts，选择「安装」。</span></li>
+<li data-en="Reload Sticker. Apply your design and open a permitted site. Drag to move, pinch to resize, hold to expand the video. Update older scripts first.">刷新 Sticker，应用到网页，再打开已授权的网站。拖动定位，双指缩放，长按可选「网页全屏」。旧用户请更新脚本。</li>
 </ol>
-<p data-en="Use the website inside Safari. Extensions cannot cover a native app or system full-screen video. The script shares only sticker settings across permitted pages.">请在 Safari 网页内播放。脚本无法覆盖其他 App 或系统全屏视频。脚本仅在授权页面间同步贴纸设置。</p>
-<a href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Android system overlay · APK">安卓系统悬浮窗 · 下载 APK</a>
+<p data-en="Use inline playback. The script cannot cover a native app or a system video player.">请在网页内播放。脚本无法覆盖独立 App 或系统全屏播放器。</p>
 </details>
-<div id="appCard" hidden>
-<div id="appDemo"><span data-en="Preview">效果示意</span><video id="floatVideo" src="black-bar.mp4" preload="auto" muted loop playsinline webkit-playsinline aria-label="画中画黑条" data-aria-en="Black Picture in Picture bar"></video></div>
-<div class="copy" id="appleCopy">
-<h2 data-en="Black bar · Picture in Picture">画中画黑条 · 免安装</h2>
-<p data-en="Tap Generate, then switch to another app. Drag the black bar toward a corner. Pinch to resize where supported.">点右上角「生成」，出现黑条后切换到其他 App。拖向屏幕角落，双指捏合可尝试调整大小。</p>
-<p class="limit" data-en="The system controls placement. Another video or full-screen playback may stop the bar. It cannot lock onto subtitles or blur another app.">位置由系统控制。播放其他视频或进入全屏时，黑条可能消失，无法固定到任意字幕位置，也不能模糊其他 App 的画面。</p>
 </div>
-<div class="copy" id="androidCopy" hidden>
-<h2 data-en="Android · System overlay">安卓 · 系统悬浮条</h2>
-<p data-en="Install Sticker once. Tap Generate, grant display over other apps, and return to Sticker. Then open your video app.">安装后点「生成」，首次允许在其他应用上层显示。返回 Sticker 时自动开启，直接切到你的视频 App。</p>
-<a class="upload" id="apkLink" href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Download APK · 0.8 MB">直接下载 APK · 0.8 MB</a>
-<p class="limit" data-en="Drag to move, hold to close. Some apps and protected players block overlays.">拖动调整位置，长按关闭。部分 App 和受保护的播放器会禁止悬浮窗。</p>
-</div>
-</div>
-</div>
-<details id="install"><summary data-en="iPhone &amp; iPad · Add to Home Screen">iPhone / iPad · 添加到主屏幕</summary>
-<p data-en="Open this page in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Open in Safari to use extensions.">在 Safari 打开本页，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请开启，再点「添加」。要用扩展，请直接在 Safari 里打开。</p></details>
 <article>
 <div>
 <div id="player">
@@ -171,6 +174,7 @@ body.appMode .copy .limit{color:#aeb8d5;border-top:1px solid var(--line);padding
 <button id="play" hidden>播放</button><input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度" data-aria-en="Seek" hidden>
 <span id="time" hidden>0:00</span>
 <button id="hide">隐藏贴纸</button>
+<button id="expand" data-en="Expand">放大预览</button>
 <button id="choose" data-en="Photo or video">照片或视频</button>
 <input type="file" id="file" accept="image/*,video/*,.mp4,.mov,.m4v,.webm">
 <button id="clearMedia" hidden data-en="Remove">移除背景</button>
@@ -183,19 +187,29 @@ body.appMode .copy .limit{color:#aeb8d5;border-top:1px solid var(--line);padding
 <section>
 <div class="row"><h2 data-en="Sticker style">贴纸样式</h2><button class="link" id="reset" data-en="Reset">恢复默认</button></div>
 <div class="tabs"><button data-kind="glass" data-en="Glass">毛玻璃</button><button data-kind="solid" data-en="Solid">纯色</button><button data-kind="image" data-en="Image">图片</button></div>
-<div class="row" id="imageBox" hidden><button id="selectImg" data-en="Choose image">选择图片</button><input type="file" id="pic" accept="image/*"><span class="muted" data-en="This session only">仅本次使用</span></div>
+<div class="row" id="imageBox" hidden><button id="selectImg" data-en="Choose image">选择图片</button><input type="file" id="pic" accept="image/*"><span class="muted" data-en="Local image">本机图片</span></div>
 <div class="row" id="directionRow"><label for="flow" data-en="Blur direction">渐变方向</label><select id="flow"><option data-en="Uniform blur">均匀模糊</option><option data-en="Blur to the right">左透明 → 右模糊</option><option data-en="Blur to the left">左模糊 ← 右透明</option><option data-en="Blur downward">上透明 ↓ 下模糊</option><option data-en="Blur upward">上模糊 ↑ 下透明</option></select></div>
 <div id="sliders"></div>
+<details id="geometry"><summary data-en="Precise position">精确定位</summary>
+<div id="positions"></div><div id="xy"></div>
+<p data-en="Position is relative to the available space.">坐标按贴纸可移动范围计算。</p>
+</details>
 <div class="row"><span id="tone">玻璃色调</span><input type="color" id="tint" aria-label="自定义底色" data-aria-en="Custom color"></div>
 <div id="palette" aria-label="预设颜色" data-aria-en="Preset colors"></div><footer class="row"><button id="center" data-en="Bottom center">底部居中</button><button id="show">隐藏贴纸</button></footer>
 </section>
 </article>
-<details><summary data-en="How to use Sticker and Android download">使用说明与安卓下载</summary>
-<p><a style="color:var(--lilac)" id="androidApp" href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk" data-en="Overlay other apps on Android · Download APK">安卓跨应用悬浮 · 下载 APK</a></p>
-<p data-en="Pick a style and tap Generate. Drag your sticker into place or tap Edit to make changes. You can also use a photo, screenshot, or video as the background.">选好样式后点「生成」，拖动贴纸即可使用。点「返回编辑」继续调整。你也可以选照片、截图或视频做背景。</p>
-<p data-en="This page mode stays here. Use Across websites to switch tabs or install the Android app for system overlays.">「当前页面」只在本页显示。切换网站请用「跨网站悬浮」。安卓也可安装 APK 跨应用悬浮。</p>
-<p data-en="Videos and pictures stay on your device. The player remembers the position and style of your sticker. Choose your media again when you reopen the page.">视频和图片只在本机读取。会记住遮挡条的位置和外观，重新打开时需要再次选择媒体文件。</p>
+<details id="install"><summary data-en="iPhone &amp; iPad · Add to Home Screen">iPhone / iPad · 添加到主屏幕</summary>
+<p data-en="Open this page in Safari. Tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Open in Safari to use extensions.">在 Safari 打开本页，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请开启，再点「添加」。要用扩展，请直接在 Safari 里打开。</p></details>
+
+<details id="usage"><summary data-en="How to use Sticker and Android download">使用说明与安卓下载</summary>
+<p><a style="color:var(--lilac)" id="androidApp" href="https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk" data-en="Overlay other apps on Android · Download APK">安卓跨应用悬浮 · 下载 APK</a></p>
+<p data-en="Drag the preview or use Precise position. Use Expand for photos or videos on this page.">拖动贴纸或展开「精确定位」调整位置。导入照片或视频后，可以点「放大预览」在本页使用。</p>
+<p id="phoneGuide" data-en="The optional app overlay renders your picture, color or gradient as a silent local clip. System Picture in Picture controls placement, size and playback buttons. It cannot blur another app or show through the window. Starting another video can stop it.">「试用跨 App 悬浮」把图片、颜色或渐变在本机做成无声画面。画中画窗口的位置、尺寸和播放键由系统控制，无法透视或模糊其他 App。播放其他视频可能让它消失。</p>
+<p data-en="For web video, start playback on the page, then hold the sticker and choose Expand. Hold again to exit. This works with accessible inline video on supported pages.">网页视频先在页内播放，再长按贴纸选「网页全屏」。再次长按可退出。支持能直接访问视频元素的页面，部分嵌入式播放器无法使用。</p>
+<p data-en="On iPadOS 26.2 or later, enable Windowed Apps under Multitasking &amp; Gestures. Open the sticker window, hold the window controls and choose Enter Slide Over. Drag a bottom corner to resize. Double-tap the sticker to edit.">iPadOS 26.2 或更新版本可在「多任务与手势」中启用窗口化 App。打开贴纸窗口，长按窗口控制按钮，选择「进入侧拉」。拖动底角调大小，双击贴纸返回编辑。</p>
+<p data-en="Background media stays on your device. Pick your picture again when reopening the editor.">背景媒体留在本机。重新打开编辑器时，需要再次选择图片。</p>
 </details>
 </main>
-<script src="app.js?v=7"></script>
+<div id="sheet" hidden><canvas id="sheetArt" role="img" aria-label="双击返回编辑" data-aria-en="Double-tap to edit"></canvas></div>
+<script src="app.js?v=8"></script>
 </body></html>

@@ -6,9 +6,11 @@
 
 Give your computer a pair of eyes. Perch a cat on the taskbar. Stick a handwritten “drink some water” reminder in the corner.
 
-[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=7) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=8) · [Android](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
 
 [Make a sticker in your browser](https://yu2132581-maker.github.io/Sticker/?lang=en)
+
+[Help wanted · Keeping a sticker over iPhone video apps](#ios-help)
 
 ## Who’s keeping an eye on you?
 
@@ -76,27 +78,42 @@ The web app supports English and Chinese. The native apps and downloadable Beta 
 
 ### iPhone and iPad
 
-[Open Sticker in Safari](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=7)
+[Open Sticker in Safari](https://yu2132581-maker.github.io/Sticker/?lang=en&platform=apple&v=8)
 
-**Across apps without a download**
+**One editor for every sticker.** Choose a picture, a solid color or glass. Drag to move, set the size, corners and opacity, or open **Precise position**. Use **Expand** to work on this page. **Generate** applies your design to permitted Safari sites after setup.
 
-Open the link above in Safari and tap **Generate**. Wait for the black bar before switching apps. This uses system Picture in Picture. You do not need a script or your own video.
+<a id="ios-help"></a>
 
-The system controls placement. Starting a video in another app or entering full-screen playback may interrupt the bar. It cannot stay pinned over subtitles in every app.
+### Why is Picture in Picture the only option we have for other iPhone apps?
+
+When you switch from Sticker to a native iPhone app such as Douyin or Bilibili, the Safari extension stays in the browser. We haven't found a public iOS API that lets an ordinary app keep a custom, freely positioned window above another app. **Try floating over apps** is our experimental fallback. It renders your picture, color or gradient locally as a silent video for system Picture in Picture.
+
+This makes covering subtitles reliably difficult.
+
+- **Placement and size.** iOS snaps the window toward corners and limits its dimensions. A long, narrow subtitle in the middle of the screen may remain visible.
+- **Playback controls.** Tapping the window can reveal play and pause buttons. Sticker cannot turn those system controls off.
+- **Playback conflicts.** Starting or expanding another video can interrupt Picture in Picture, making the sticker disappear.
+- **Appearance.** We can change the picture inside the window. We cannot make the window transparent or blur the other app behind it.
+
+> **Help wanted from iOS developers and testers**
+>
+> Have you found a public API that keeps a sticker in place over another app while its video continues playing? Even a partial solution for sizing, controls or playback interruptions would help. Please [share an idea or device test in Issues](https://github.com/yu2132581-maker/Sticker/issues/new?title=%5BiOS%5D%20Overlay%20ideas%20and%20device%20tests) or send a pull request. For tests, include your device, OS version, player, orientation and what happened when you entered full screen.
+
+### Slide Over on iPad
+
+Tap **Generate** to show your picture or color in the window. Double-tap to edit. On iPadOS 26.2 or later, enable Windowed Apps under Multitasking & Gestures, then hold the window controls and choose Enter Slide Over. The system limits window size and placement. This opaque window cannot blur the app beneath it.
 
 <details>
-<summary>For free placement on Safari websites, install the optional script</summary>
+<summary>Floating stickers on Safari websites</summary>
 
-1. Install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) and open it once. Enable it in Safari extensions. Grant access to Sticker and the sites where you want to use it.
-2. [Open the Sticker script](https://yu2132581-maker.github.io/Sticker/Sticker.user.js) in Safari. Open Userscripts from the page menu and tap **Install**.
-3. Reload Sticker in Safari. Select **Across websites**, choose a solid color or uniform blur, and tap **Generate**.
-4. Switch to a permitted site and play the video inline. Refresh existing tabs if needed. Drag the sticker onto the subtitles. Tap it to resize, switch to black, or stop.
+1. Install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887), open it once, and enable it for Sticker and the sites you use in Safari.
+2. In Safari, [open the Sticker script](https://yu2132581-maker.github.io/Sticker/Sticker.user.js). Install or update it from the Userscripts menu. Reload the editor.
+3. Choose a style. Tap **Generate** on iPhone or **Apply to websites** on iPad. Switch to a permitted site and refresh it if necessary.
+4. Drag to move or pinch to resize. Hold the sticker to expand an inline video or stop. Tapping the sticker does not open a menu. Embedded players and native full-screen video may be incompatible.
 
-The script saves the position across permitted pages. It cannot cover native apps or the system full-screen player. Open Sticker in Safari to use the extension.
+For pictures, confirm before saving a cropped copy in local extension storage. Stopping clears the shared setting. Only allow sites where you want the sticker displayed. The script looks for video elements when you request an expanded view.
 
 </details>
-
-**This page** works without an extension or a video. Try a photo or screenshot as the background. To add the page to your Home Screen, choose **Share → Add to Home Screen** in Safari.
 
 <details>
 <summary>Tablet preview and offline use</summary>
@@ -115,7 +132,7 @@ Videos and pictures stay on your device. Once the page is cached, you can reopen
 
 ### Android phones and tablets
 
-[Download the APK](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · Android 8 or later
+[Download the APK](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · Android 8 or later
 
 1. Install the APK and tap 生成 (Generate).
 2. Grant permission to display over other apps. The sticker appears when you return.
@@ -123,7 +140,9 @@ Videos and pictures stay on your device. Once the page is cached, you can reopen
 
 Add Sticker to Quick Settings to toggle it without leaving your video app. Portrait and landscape positions are saved separately. Full-screen players that allow overlays are supported. Some apps, protected videos, and system screens can hide overlays.
 
-Android supports uniform blur, preset tints, and solid black. Custom images and directional blur are not available on Android overlays yet.
+Use a local picture, a custom color or uniform glass. Pinch to resize or adjust dimensions, opacity, corners and coordinates. Taps do not reveal playback controls.
+
+In Chrome for Android, Generate can send style settings to the installed Beta 5 app for confirmation. Choose your image again in Sticker. Directional blur is available on the web.
 
 <details>
 <summary>Why do I see a solid color?</summary>
@@ -175,6 +194,6 @@ If Windows cannot do this, Sticker uses an opaque fill. Protected video may appe
 
 Windows testing covered rounded corners, gradients, visibility, image switching, and saved settings. The executable is unsigned.
 
-The Android Beta 4 APK passed signature verification with the same signing certificate as Beta 3. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
+The Android Beta 5 APK passed signature verification with the same signing certificate as Beta 4. Browser tests covered phone and tablet layouts. Cross-site tests used simulated extension storage in Chromium and WebKit. Testing on physical Android and iOS devices is pending.
 
 [All releases](https://github.com/yu2132581-maker/Sticker/releases) · [Build guide](PUBLISH.en.md) · [Share an idea](https://github.com/yu2132581-maker/Sticker/issues)

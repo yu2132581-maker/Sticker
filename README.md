@@ -6,9 +6,11 @@
 
 给电脑安一双眼睛，让小猫趴在任务栏上，或把手写的「记得喝水」贴在屏幕角落。
 
-[苹果免安装](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=7) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
+[iPhone / iPad](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=8) · [安卓直下](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · [Windows](https://github.com/yu2132581-maker/Sticker/releases/download/v1.0.0-beta.3/Sticker.exe)
 
 [直接在浏览器生成贴纸](https://yu2132581-maker.github.io/Sticker/?lang=zh)
+
+[向 iOS 大佬求助 · 怎样让贴纸在其他 App 里稳稳盖住字幕？](#ios-help)
 
 ## 今天谁来盯着你学习？
 
@@ -78,27 +80,44 @@
 
 ### iPhone 和 iPad
 
-[在 Safari 中打开 Sticker](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=7)
+[在 Safari 中打开 Sticker](https://yu2132581-maker.github.io/Sticker/?lang=zh&platform=apple&v=8)
 
-**跨 App，免安装**
+**一个界面，调好一次就能用。** 选图片、纯色或毛玻璃，调宽高、圆角和不透明度。拖动贴纸或展开「精确定位」。点「放大预览」在本页使用，安装脚本后点「生成」可应用到 Safari 授权网页。
 
-在 Safari 打开上面的链接，点「生成」。等黑条出现后再切到其他 App。黑条使用系统画中画，不需要安装脚本，也不用自己选视频。
+<a id="ios-help"></a>
 
-位置由系统控制。切换到抖音、B 站等 App 后，新的播放或全屏操作可能中断画中画。无法保证黑条始终盖在字幕上。
+### 为什么在 iPhone 的其他 App 上，目前只能尝试画中画？
+
+从 Safari 切到抖音、哔哩哔哩等原生 App 后，网页贴纸就留在了浏览器里。我们目前还没找到能让普通 iPhone 应用把自定义窗口自由叠在其他 App 上的公开接口。点「试用跨 App 悬浮」时，Sticker 会在本机把你选的图片、颜色或渐变做成一段无声画面，借助系统画中画显示。
+
+**让贴纸浮起来了，想让它刚好盖住字幕却很难。**
+
+- **位置和尺寸受限。** 字幕常在屏幕底部正中，画中画却会吸附到边角，也很难缩成刚好盖住一行字的长条。
+- **轻触会弹出播放键。** 暂停、播放等按钮由系统绘制，Sticker 无法把它们关掉。
+- **视频可能中断悬浮。** 在另一个 App 里开始播放或进入全屏时，画中画可能消失。
+- **只能定制窗口里的图案。** 无法让窗口真正透明，也不能实时模糊下方 App 的画面。
+
+> **向熟悉 iOS 开发的大佬们求助 🙏**
+>
+> 有没有办法用苹果公开的接口，让贴纸在其他 App 播放视频时稳定悬浮，刚好盖住一行字幕？哪怕只能解决自由定位、调整尺寸、隐藏播放键或播放中断中的一个问题，也非常欢迎来[开个 Issue 聊聊](https://github.com/yu2132581-maker/Sticker/issues/new?title=%5BiOS%5D%20%E8%B7%A8%20App%20%E5%AD%97%E5%B9%95%E9%81%AE%E6%8C%A1%E6%96%B9%E6%A1%88%E6%88%96%E7%9C%9F%E6%9C%BA%E5%8F%8D%E9%A6%88)，或直接提交 PR。
+>
+> 也欢迎帮忙真机测试。请告诉我们设备型号、系统版本、使用的 App、横竖屏方向，以及进入全屏后贴纸是否还在。
+
+### iPad 侧拉窗口
+
+点「生成」打开图片或色块窗口，双击返回编辑。iPadOS 26.2 及以上可在「多任务与手势」中启用窗口化 App，长按窗口控制按钮，选择「进入侧拉」置顶。窗口尺寸和位置受系统约束，无法透视或模糊下面的 App。
 
 <details>
-<summary>想在 Safari 网页上自由摆放？展开安装跨站脚本</summary>
+<summary>如何在 Safari 网页里自由摆放贴纸？</summary>
 
-1. 安装 [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)，打开一次。在 Safari 扩展里启用它，允许访问 Sticker 和要看视频的网站。
-2. 用 Safari [打开 Sticker 脚本](https://yu2132581-maker.github.io/Sticker/Sticker.user.js)。从页面菜单进入 Userscripts，点「安装」。
-3. 刷新 Sticker，选「跨网站悬浮」，设置纯色或均匀毛玻璃，点「生成」。
-4. 切到获准的网站，在网页内播放视频。已有标签页可刷新一次。把贴纸拖到字幕上，轻点可缩放、切换纯黑或关闭。
+1. 安装 [Userscripts](https://apps.apple.com/app/userscripts/id1463298887)，打开一次。在 Safari 扩展里启用它，允许访问 Sticker 和需要贴纸的网站。
+2. 在 Safari [打开 Sticker 脚本](https://yu2132581-maker.github.io/Sticker/Sticker.user.js)，从页面菜单进入 Userscripts，安装或更新脚本，然后刷新编辑器。
+3. 选好样式，iPhone 点「生成」，iPad 点「应用到网页」。切到已授权的网站，已有页面可以刷新一次。
+4. 拖动定位，双指缩放。轻触不弹菜单，长按可选「网页全屏」或「关闭」。请先在网页内播放视频。部分嵌入式播放器或系统全屏播放器无法覆盖。
 
-换站后会沿用上次的位置。请在 Safari 里使用扩展。它无法盖住 B 站客户端或系统全屏播放器。
+图片经你确认后，会将裁剪副本保存在本机扩展中，用于授权网站。关闭悬浮后会清除共享设置。仅向需要展示贴纸的网站授权。选择「网页全屏」时脚本会查找页面上的视频元素。
 
 </details>
-
-**只在本页使用**时，选「当前页面」再点「生成」，无需视频。可以用复习资料截图作背景。在 Safari 里点「分享」→「添加到主屏幕」即可保存网页入口。
 
 <details>
 <summary>查看平板界面和离线用法</summary>
@@ -117,7 +136,7 @@
 
 ### Android 手机和平板
 
-[下载 Android 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.4/Sticker.apk) · Android 8.0 及以上
+[下载 Android 安装包](https://github.com/yu2132581-maker/Sticker/releases/download/android-v1.0.0-beta.5/Sticker.apk) · Android 8.0 及以上
 
 1. 安装 APK，打开 Sticker，点「生成」。
 2. 首次允许 Sticker 在其他应用上层显示，返回时自动开启。
@@ -127,7 +146,9 @@
 
 安卓使用系统悬浮窗，支持允许悬浮的全屏播放器。部分应用、受保护的视频或系统页面会隐藏悬浮窗。
 
-安卓支持整条模糊、预设色和纯黑，暂不支持自定义图片或方向渐变。
+可以用自己的图片、自定义纯色或均匀毛玻璃。双指缩放，也可以在设置里调宽高、圆角、不透明度和横纵坐标。轻触不弹播放键。
+
+在安卓 Chrome 上，也可以先用网页调好参数，点「生成」唤起已安装的 Beta 5，确认后应用。图片需在 App 内重选，安卓暂不支持方向渐变。
 
 <details>
 <summary>为什么有时只显示纯色？</summary>
@@ -179,6 +200,6 @@ Sticker 只在本机内存中处理贴纸下方的屏幕像素，不保存或上
 
 Windows 已测试圆角、渐变、显隐、图片切换和设置保存。程序未做代码签名。
 
-安卓 Beta 4 的 APK 已通过签名校验，签名与 Beta 3 一致。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
+安卓 Beta 5 的 APK 已通过签名校验，签名与 Beta 4 一致。已测试手机和平板布局，跨站功能在 Chromium 和 WebKit 中使用模拟扩展存储测试。安卓和 iOS 仍待真机验证。
 
 [全部版本](https://github.com/yu2132581-maker/Sticker/releases) · [构建与发布](PUBLISH.md) · [分享你的玩法](https://github.com/yu2132581-maker/Sticker/issues)
